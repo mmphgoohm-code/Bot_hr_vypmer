@@ -1,0 +1,1705 @@
+{
+  "welcome": {
+    "enabled": true,
+    "delay": 2,
+    "messages": [
+      "<#FFFFFF>𝑾<#F2F2F2>𝒆<#E5E5E5>𝒍<#D8D8D8>𝒄<#CCCCCC>𝒐<#BFBFBF>𝒎<#B3B3B3>𝒆 <#A6A6A6>𝒕<#999999>𝒐 <#8C8C8C>𝒕<#808080>𝒉<#737373>𝒆 <#666666>𝒓<#595959>𝒐<#4D4D4D>𝒐<#404040>𝒎 @username ✨"
+    ],
+    "color": "#FFFFFF",
+    "targeted": {}
+  },
+  "goodbye": {
+    "enabled": true,
+    "messages": [
+      "<#E6CCFF>𝑮<#D9B3FF>𝒐<#CC99FF>𝒐<#BF80FF>𝒅<#B366FF>𝒃<#A64DFF>𝒚<#9933FF>𝒆 <#8C1AFF>𝑼<#8000FF>𝒔<#7300E6>𝒆<#6600CC>𝒓 @username"
+    ],
+    "color": "#E6CCFF"
+  },
+  "periodic": {
+    "enabled": true,
+    "intervalMinutes": 4,
+    "messages": [
+      "✨ مرحباً بكم جميعاً في الغرفة! استمتعوا بالوقت والرقص معنا.",
+      "📢 تذكير: يرجى احترام القوانين وعدم إزعاج الحاضرين.",
+      "🌟 أهلاً وسهلاً بكم! اكتب /help لمعرفة الأوامر المتاحة."
+    ],
+    "color": "#9B59B6"
+  },
+  "security": {
+    "autoKickList": [],
+    "vipFloorEnabled": false,
+    "vipBounds": {
+      "minX": 0,
+      "maxX": 10,
+      "minY": 5,
+      "maxY": 15,
+      "minZ": 0,
+      "maxZ": 10
+    },
+    "pullTargetCoord": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "roles": {
+    "ownerUsername": "OwnerUser",
+    "spiritualOwnerUsername": "XZRZo_oBANX",
+    "admins": [
+      "BOT_SWALIF_ROM",
+      "M____D7",
+      "nira72",
+      "Bot_ROM_SWALIF",
+      "lolo_372"
+    ],
+    "vips": [
+      "M____D7",
+      "lolo_372"
+    ],
+    "moderators": [
+      "BOT_SWALIF_ROM",
+      "M____D7",
+      "nira72",
+      "Bot_ROM_SWALIF",
+      "lolo_372"
+    ],
+    "spiritualOwners": [
+      "XZRZo_oBANX",
+      "M.h_a.me.d_O_O"
+    ]
+  },
+  "userAliases": {
+    "xzrzo_obanx": {
+      "username": "XZRZo_oBANX",
+      "alias": "ادمن روحي",
+      "setBy": "System",
+      "updatedAt": 1789217000000
+    },
+    "mm0.7": {
+      "username": "Mm0.7",
+      "alias": "فراشة",
+      "setBy": "XZRZo_oBANX",
+      "updatedAt": 1790109935998
+    },
+    "mm_bot_1": {
+      "username": "Mm_bot_1",
+      "alias": "بوت",
+      "setBy": "Mm0.7",
+      "updatedAt": 1790302595720
+    },
+    "mika_mika10": {
+      "username": "Mika_Mika10",
+      "alias": "ملوكتي",
+      "setBy": "XZRZo_oBANX",
+      "updatedAt": 1791014886107
+    },
+    "nira72": {
+      "username": "nira72",
+      "alias": "ملوكة",
+      "setBy": "XZRZo_oBANX",
+      "updatedAt": 1791016553102
+    },
+    "hyuni_skz": {
+      "username": "hyuni_skz",
+      "alias": "مونقولة",
+      "setBy": "XZRZo_oBANX",
+      "updatedAt": 1791054404882
+    }
+  },
+  "teleportPoints": {
+    "down": {
+      "x": 3.12,
+      "y": 0,
+      "z": 15.2,
+      "facing": "FrontRight"
+    },
+    "up": {
+      "x": 10.14,
+      "y": 8,
+      "z": 18.09,
+      "facing": "BackRight"
+    },
+    "vip": {
+      "x": 9.82,
+      "y": 0,
+      "z": 27.79,
+      "facing": "BackLeft"
+    },
+    "jail": {
+      "x": 0,
+      "y": 0,
+      "z": 10
+    },
+    "up2": {
+      "x": 7.02,
+      "y": 11,
+      "z": 28.32,
+      "facing": "BackLeft"
+    }
+  },
+  "botHome": null,
+  "saved_position": null,
+  "autoReturnToHome": false,
+  "zeroGravityEnabled": false,
+  "currentEmote": 0,
+  "isEmoteLooping": false,
+  "customEmotes": [
+    {
+      "id": 1,
+      "emoteStringId": "idle_layingdown2",
+      "url": "https://high.rs/item?id=idle_layingdown2&type=emote",
+      "nameAr": "استلقاء واسترخاء 🛌",
+      "nameEn": "Laying Down",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000001,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 2,
+      "emoteStringId": "dance-smoothwalk",
+      "url": "https://high.rs/item?id=dance-smoothwalk&type=emote",
+      "nameAr": "مشية القمر السلسة 🌙",
+      "nameEn": "Smooth Walk",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000002,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 3,
+      "emoteStringId": "dance-tiktok8",
+      "url": "https://high.rs/item?id=dance-tiktok8&type=emote",
+      "nameAr": "رقصة الحماس تيك توك 8 🔥",
+      "nameEn": "TikTok Dance 8",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000003,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 4,
+      "emoteStringId": "dance-orangejustice",
+      "url": "https://high.rs/item?id=dance-orangejustice&type=emote",
+      "nameAr": "رقصة أورانج جاستس 🍊",
+      "nameEn": "Orange Justice",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000004,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 5,
+      "emoteStringId": "emote-flexing",
+      "url": "https://high.rs/item?id=emote-flexing&type=emote",
+      "nameAr": "استعراض القوة والعضلات 💪",
+      "nameEn": "Flexing",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000005,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 6,
+      "emoteStringId": "emote-summoning",
+      "url": "https://high.rs/item?id=emote-summoning&type=emote",
+      "nameAr": "رقصة #6 (emote-summoning) 💃",
+      "nameEn": "emote-summoning",
+      "triggerWord": "جلسة",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1791014627631,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 7,
+      "emoteStringId": "idle-floorsleeping",
+      "url": "https://high.rs/item?id=idle-floorsleeping&type=emote",
+      "nameAr": "نوم على الأرض 💤",
+      "nameEn": "Floor Sleeping",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000007,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 8,
+      "emoteStringId": "idle-toilet",
+      "url": "https://high.rs/item?id=idle-toilet&type=emote",
+      "nameAr": "وضعية الحمام 🚽",
+      "nameEn": "Toilet Idle",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000008,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 9,
+      "emoteStringId": "sit-open",
+      "url": "https://high.rs/item?id=sit-open&type=emote",
+      "nameAr": "رقصة ريست (جلسة مفتوحة) 🧘",
+      "nameEn": "Sit Open",
+      "category": "pose",
+      "triggerWord": "ريست",
+      "isTargeted": false,
+      "createdAt": 1789027000009,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 10,
+      "emoteStringId": "idle-loop-sad",
+      "url": "https://high.rs/item?id=idle-loop-sad&type=emote",
+      "nameAr": "بكاء وحزن مستمر 😢",
+      "nameEn": "Sad Cry Loop",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000010,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 11,
+      "emoteStringId": "dance-touch",
+      "url": "https://high.rs/item?id=dance-touch&type=emote",
+      "nameAr": "رقصة اللمسة 💫",
+      "nameEn": "Touch Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000011,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 12,
+      "emoteStringId": "idle-loop-happy",
+      "url": "https://high.rs/item?id=idle-loop-happy&type=emote",
+      "nameAr": "فرح وسعادة مستمرة 😊",
+      "nameEn": "Happy Loop",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000012,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 13,
+      "emoteStringId": "dance-tiktok11",
+      "url": "https://high.rs/item?id=dance-tiktok11&type=emote",
+      "nameAr": "رقصة تيك توك 11 🎵",
+      "nameEn": "TikTok Dance 11",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000013,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 14,
+      "emoteStringId": "idle-uwu",
+      "url": "https://high.rs/item?id=idle-uwu&type=emote",
+      "nameAr": "كيوت لطيف uwu 🥺",
+      "nameEn": "UwU Cute",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000014,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 15,
+      "emoteStringId": "emote-teleporting",
+      "url": "https://high.rs/item?id=emote-teleporting&type=emote",
+      "nameAr": "انطلاق وطاقة التليبروت ⚡",
+      "nameEn": "Teleporting",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000015,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 16,
+      "emoteStringId": "emote-ascension",
+      "url": "https://high.rs/item?id=emote-ascension&type=emote",
+      "nameAr": "صعود وسحر الطيران 🔮",
+      "nameEn": "Ascension",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000016,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 17,
+      "emoteStringId": "idle-loop-annoyed",
+      "url": "https://high.rs/item?id=idle-loop-annoyed&type=emote",
+      "nameAr": "انزعاج وتذمر 😒",
+      "nameEn": "Annoyed Loop",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000017,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 18,
+      "emoteStringId": "dance-tiktok9",
+      "url": "https://high.rs/item?id=dance-tiktok9&type=emote",
+      "nameAr": "رقصة تيك توك 9 🎶",
+      "nameEn": "TikTok Dance 9",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000018,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 19,
+      "emoteStringId": "dance-duckwalk",
+      "url": "https://high.rs/item?id=dance-duckwalk&type=emote",
+      "nameAr": "رقصة البطة الشهيرة 🦆",
+      "nameEn": "Duck Walk",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000019,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 20,
+      "emoteStringId": "dance-pinguin",
+      "url": "https://high.rs/item?id=dance-pinguin&type=emote",
+      "nameAr": "رقصة البطريق 🐧",
+      "nameEn": "Penguin Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000020,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 21,
+      "emoteStringId": "emote-model",
+      "url": "https://high.rs/item?id=emote-model&type=emote",
+      "nameAr": "استعراض عارضي الأزياء 📸",
+      "nameEn": "Model Pose",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000021,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 22,
+      "emoteStringId": "dance-employee",
+      "url": "https://high.rs/item?id=dance-employee&type=emote",
+      "nameAr": "رقصة الموظف الكادح 💼",
+      "nameEn": "Employee Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000022,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 23,
+      "emoteStringId": "idle_singing",
+      "url": "https://high.rs/item?id=idle_singing&type=emote",
+      "nameAr": "غناء المايك 🎤",
+      "nameEn": "Singing Mic",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000023,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 24,
+      "emoteStringId": "emote-ascension-alt2",
+      "url": "https://high.rs/item?id=emote-ascension-alt2&type=emote",
+      "nameAr": "صعود سحري متقدم 2 ✨",
+      "nameEn": "Ascension Alt 2",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000024,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 25,
+      "emoteStringId": "dance-bboy",
+      "url": "https://high.rs/item?id=dance-bboy&type=emote",
+      "nameAr": "ثبات بي بوي 🤸",
+      "nameEn": "dance-bboy",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000025,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 26,
+      "emoteStringId": "dance-shoppingcart",
+      "url": "https://high.rs/item?id=dance-shoppingcart&type=emote",
+      "nameAr": "رقصة عربة التسوق 🛒",
+      "nameEn": "dance-shoppingcart",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000026,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 27,
+      "emoteStringId": "emote-threadexchange-star",
+      "url": "https://high.rs/item?id=emote-threadexchange-star&type=emote",
+      "nameAr": "رقصة نجم ⭐",
+      "nameEn": "Star Dance",
+      "category": "action",
+      "triggerWord": "نجم",
+      "isTargeted": false,
+      "createdAt": 1789027000027,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 28,
+      "emoteStringId": "dance-martialarts",
+      "url": "https://high.rs/item?id=dance-martialarts&type=emote",
+      "nameAr": "ركلة قتالية 🥋",
+      "nameEn": "dance-martialarts",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000028,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 29,
+      "emoteStringId": "dance-zombie",
+      "url": "https://high.rs/item?id=dance-zombie&type=emote",
+      "nameAr": "مشية الزومبي 🧟",
+      "nameEn": "dance-zombie",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000029,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 30,
+      "emoteStringId": "emote-adoringfans",
+      "url": "https://high.rs/item?id=emote-adoringfans&type=emote",
+      "nameAr": "تحية المعجبين 🌟",
+      "nameEn": "Adoring Fans",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000030,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 31,
+      "emoteStringId": "emote-ascension-alt1",
+      "url": "https://high.rs/item?id=emote-ascension-alt1&type=emote",
+      "nameAr": "صعود سحري متقدم 1 🪄",
+      "nameEn": "Ascension Alt 1",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000033,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 32,
+      "emoteStringId": "dance-fruity",
+      "url": "https://high.rs/item?id=dance-fruity&type=emote",
+      "nameAr": "رقصة مرحة منعشة 🍇",
+      "nameEn": "Fruity Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000034,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 33,
+      "emoteStringId": "emote-laughing",
+      "url": "https://high.rs/item?id=emote-laughing&type=emote",
+      "nameAr": "ضحك شديد 😂",
+      "nameEn": "emote-laughing",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000035,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 34,
+      "emoteStringId": "emote-kiss",
+      "url": "https://high.rs/item?id=emote-kiss&type=emote",
+      "nameAr": "قبلة 💋",
+      "nameEn": "emote-kiss",
+      "category": "targeted",
+      "isTargeted": true,
+      "createdAt": 1789027000036,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 35,
+      "emoteStringId": "emote-clap",
+      "url": "https://high.rs/item?id=emote-clap&type=emote",
+      "nameAr": "تصفيق 👏",
+      "nameEn": "emote-clap",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000037,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 36,
+      "emoteStringId": "emote-sad",
+      "url": "https://high.rs/item?id=emote-sad&type=emote",
+      "nameAr": "بكاء حزين 😢",
+      "nameEn": "emote-sad",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000038,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 37,
+      "emoteStringId": "emote-thumbsup",
+      "url": "https://high.rs/item?id=emote-thumbsup&type=emote",
+      "nameAr": "إعجاب ممتاز 👍",
+      "nameEn": "emote-thumbsup",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000039,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 38,
+      "emoteStringId": "idle-hero",
+      "url": "https://high.rs/item?id=idle-hero&type=emote",
+      "nameAr": "وقفة البطل الخارق 🦸",
+      "nameEn": "Hero Stance",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000040,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 39,
+      "emoteStringId": "emote-slap",
+      "url": "https://high.rs/item?id=emote-slap&type=emote",
+      "nameAr": "صفعة وكف مرح 🖐️",
+      "nameEn": "Slap",
+      "category": "action",
+      "isTargeted": true,
+      "createdAt": 1789027000041,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 40,
+      "emoteStringId": "emote-bow",
+      "url": "https://high.rs/item?id=emote-bow&type=emote",
+      "nameAr": "انحناءة احترام 🙇",
+      "nameEn": "emote-bow",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000042,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 41,
+      "emoteStringId": "emote-gravity",
+      "url": "https://high.rs/item?id=emote-gravity&type=emote",
+      "nameAr": "انعدام الجاذبية والطفو 🌌",
+      "nameEn": "Zero Gravity",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000043,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 42,
+      "emoteStringId": "dance-metal",
+      "url": "https://high.rs/item?id=dance-metal&type=emote",
+      "nameAr": "رقصة الروك والميتال 🎸",
+      "nameEn": "Metal Rock",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000044,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 43,
+      "emoteStringId": "idle-howl",
+      "url": "https://high.rs/item?id=idle-howl&type=emote",
+      "nameAr": "عواء الذئب 🐺",
+      "nameEn": "Wolf Howl",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000045,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 44,
+      "emoteStringId": "emote-snake",
+      "url": "https://high.rs/item?id=emote-snake&type=emote",
+      "nameAr": "حركة الثعبان 🐍",
+      "nameEn": "Snake Move",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000046,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 45,
+      "emoteStringId": "emote-angry",
+      "url": "https://high.rs/item?id=emote-angry&type=emote",
+      "nameAr": "غضب ودب بالقدم 😡",
+      "nameEn": "emote-angry",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000047,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 46,
+      "emoteStringId": "emote-salute",
+      "url": "https://high.rs/item?id=emote-salute&type=emote",
+      "nameAr": "تحية عسكرية 🫡",
+      "nameEn": "emote-salute",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000048,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 47,
+      "emoteStringId": "emote-sleepy",
+      "url": "https://high.rs/item?id=emote-sleepy&type=emote",
+      "nameAr": "تثاؤب ونعاس 🥱",
+      "nameEn": "emote-sleepy",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000049,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 48,
+      "emoteStringId": "emote-shy",
+      "url": "https://high.rs/item?id=emote-shy&type=emote",
+      "nameAr": "خجل وتوتر 🙈",
+      "nameEn": "emote-shy",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000051,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 49,
+      "emoteStringId": "emote-tired",
+      "url": "https://high.rs/item?id=emote-tired&type=emote",
+      "nameAr": "تعب وإرهاق 😫",
+      "nameEn": "emote-tired",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000052,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 50,
+      "emoteStringId": "emote-yes",
+      "url": "https://high.rs/item?id=emote-yes&type=emote",
+      "nameAr": "إيماءة موافقة ✅",
+      "nameEn": "emote-yes",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000053,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 51,
+      "emoteStringId": "emote-no",
+      "url": "https://high.rs/item?id=emote-no&type=emote",
+      "nameAr": "إيماءة رفض ❌",
+      "nameEn": "emote-no",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000054,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 52,
+      "emoteStringId": "emoji-punch",
+      "url": "https://high.rs/item?id=emoji-punch&type=emote",
+      "nameAr": "لكمة وضربة قوية 🥊",
+      "nameEn": "Punch Hit",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000055,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 53,
+      "emoteStringId": "emote-hello",
+      "url": "https://high.rs/item?id=emote-hello&type=emote",
+      "nameAr": "تحية ترحيبية 👋✨",
+      "nameEn": "emote-hello",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000057,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 54,
+      "emoteStringId": "emote-gangnam",
+      "url": "https://high.rs/item?id=emote-gangnam&type=emote",
+      "nameAr": "رقصة غانغام ستايل 🕺",
+      "nameEn": "Gangnam Style",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000058,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 55,
+      "emoteStringId": "emoji-halo",
+      "url": "https://high.rs/item?id=emoji-halo&type=emote",
+      "nameAr": "هالة الملاك الطاهر 😇",
+      "nameEn": "Angel Halo",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000059,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 56,
+      "emoteStringId": "idle-posh",
+      "url": "https://high.rs/item?id=idle-posh&type=emote",
+      "nameAr": "وقفة راقية فخمة 🎩",
+      "nameEn": "Posh Posture",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000061,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 57,
+      "emoteStringId": "emote-energyball",
+      "url": "https://high.rs/item?id=emote-energyball&type=emote",
+      "nameAr": "كرة الطاقة السحرية 🔮",
+      "nameEn": "emote-energyball",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000062,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 58,
+      "emoteStringId": "emote-stargazer",
+      "url": "https://high.rs/item?id=emote-stargazer&type=emote",
+      "nameAr": "تأمل النجوم والفضاء 🔭",
+      "nameEn": "Stargazer",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000063,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 59,
+      "emoteStringId": "emote-cutey",
+      "url": "https://high.rs/item?id=emote-cutey&type=emote",
+      "nameAr": "كيوت ولطيف 💖",
+      "nameEn": "emote-cutey",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000064,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 60,
+      "emoteStringId": "emote-pose1",
+      "url": "https://high.rs/item?id=emote-pose1&type=emote",
+      "nameAr": "وضعية فوغ للأزياء 📸",
+      "nameEn": "emote-pose1",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000065,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 61,
+      "emoteStringId": "emote-pose3",
+      "url": "https://high.rs/item?id=emote-pose3&type=emote",
+      "nameAr": "وضعية العارضين 🕺",
+      "nameEn": "emote-pose3",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000066,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 62,
+      "emoteStringId": "emote-pose5",
+      "url": "https://high.rs/item?id=emote-pose5&type=emote",
+      "nameAr": "وضعية التاج الملكي 👑",
+      "nameEn": "emote-pose5",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000067,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 63,
+      "emoteStringId": "emote-gordonshuffle",
+      "url": "https://high.rs/item?id=emote-gordonshuffle&type=emote",
+      "nameAr": "شافل غوردون ⚡",
+      "nameEn": "Gordon Shuffle",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000068,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 64,
+      "emoteStringId": "emote-pose8",
+      "url": "https://high.rs/item?id=emote-pose8&type=emote",
+      "nameAr": "وضعية فوغ للأزياء 👗",
+      "nameEn": "emote-pose8",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000069,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 65,
+      "emoteStringId": "idle-floorsleeping2",
+      "url": "https://high.rs/item?id=idle-floorsleeping2&type=emote",
+      "nameAr": "رقصة ريلاكس (نوم واسترخاء) 😴",
+      "nameEn": "Floor Sleeping 2",
+      "category": "pose",
+      "triggerWord": "ريلاكس",
+      "isTargeted": false,
+      "createdAt": 1789027000078,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 66,
+      "emoteStringId": "idle-lookup",
+      "url": "https://high.rs/item?id=idle-lookup&type=emote",
+      "nameAr": "نظر للأعلى وتأمل ☁️",
+      "nameEn": "Look Up",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000090,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 67,
+      "emoteStringId": "dance-shuffle",
+      "url": "https://high.rs/item?id=dance-shuffle&type=emote",
+      "nameAr": "رقصة الشافل الاحترافية 👣",
+      "nameEn": "Shuffle Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000091,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 68,
+      "emoteStringId": "emote-float",
+      "url": "https://high.rs/item?id=emote-float&type=emote",
+      "nameAr": "طفو في الهواء 🪂",
+      "nameEn": "Float Air",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000092,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 69,
+      "emoteStringId": "emote-cute",
+      "url": "https://high.rs/item?id=emote-cute&type=emote",
+      "nameAr": "حركة كيوت ناعمة 💖",
+      "nameEn": "Cute Charm",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000093,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 70,
+      "emoteStringId": "emote-pose10",
+      "url": "https://high.rs/item?id=emote-pose10&type=emote",
+      "nameAr": "وضعية عصرية 10 🕶️",
+      "nameEn": "Pose 10",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000096,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 71,
+      "emoteStringId": "emote-frustrated",
+      "url": "https://high.rs/item?id=emote-frustrated&type=emote",
+      "nameAr": "إحباط وتوتر شديد 😤",
+      "nameEn": "Frustrated",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000097,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 72,
+      "emoteStringId": "emote-bunnyhop",
+      "url": "https://high.rs/item?id=emote-bunnyhop&type=emote",
+      "nameAr": "رقصة ارنب 🐰",
+      "nameEn": "Bunny Hop",
+      "category": "dance",
+      "triggerWord": "ارنب",
+      "isTargeted": false,
+      "createdAt": 1789027000098,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 73,
+      "emoteStringId": "emote-greedy",
+      "url": "https://high.rs/item?id=emote-greedy&type=emote",
+      "nameAr": "رقصة الطمع والذهب 💰",
+      "nameEn": "Greedy Gold",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000099,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 74,
+      "emoteStringId": "emote-solo-tea-left",
+      "url": "https://high.rs/item?id=emote-solo-tea-left&type=emote",
+      "nameAr": "جلسة شاي فردية يسار 🍵",
+      "nameEn": "Solo Tea Left",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000100,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 75,
+      "emoteStringId": "emote-solo-tea-right",
+      "url": "https://high.rs/item?id=emote-solo-tea-right&type=emote",
+      "nameAr": "رقصة #75 (emote-solo-tea-right) 💃",
+      "nameEn": "emote-solo-tea-right",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1790194262676,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 76,
+      "emoteStringId": "emote-wink-star",
+      "url": "https://high.rs/item?id=emote-wink-star&type=emote",
+      "nameAr": "غمزة النجوم اللامعة ✨",
+      "nameEn": "Wink Star",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000103,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 77,
+      "emoteStringId": "dance-russian",
+      "url": "https://high.rs/item?id=dance-russian&type=emote",
+      "nameAr": "رقصة روسية شعبية 🇷🇺",
+      "nameEn": "Russian Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000104,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 78,
+      "emoteStringId": "emote-snowball",
+      "url": "https://high.rs/item?id=emote-snowball&type=emote",
+      "nameAr": "رمي كرة ثلجية ☃️",
+      "nameEn": "Snowball Fight",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000105,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 79,
+      "emoteStringId": "emote-spiderman",
+      "url": "https://high.rs/item?id=emote-spiderman&type=emote",
+      "nameAr": "رقصة عنكبوت (سبايدرمان) 🕷️",
+      "nameEn": "Spiderman Move",
+      "category": "action",
+      "triggerWord": "عنكبوت",
+      "isTargeted": false,
+      "createdAt": 1789027000106,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 80,
+      "emoteStringId": "emote-sheephop",
+      "url": "https://high.rs/item?id=emote-sheephop&type=emote",
+      "nameAr": "قفزة الخروف اللطيفة 🐑",
+      "nameEn": "Sheep Hop",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000107,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 81,
+      "emoteStringId": "emoji-gagging",
+      "url": "https://high.rs/item?id=emoji-gagging&type=emote",
+      "nameAr": "حركة الغثيان 🤢",
+      "nameEn": "Gagging",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000108,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 82,
+      "emoteStringId": "emote-hot",
+      "url": "https://high.rs/item?id=emote-hot&type=emote",
+      "nameAr": "حر شديد وتعرق 🥵",
+      "nameEn": "Hot Sweat",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000109,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 83,
+      "emoteStringId": "emote-confused",
+      "url": "https://high.rs/item?id=emote-confused&type=emote",
+      "nameAr": "حيرة وعدم فهم ❓",
+      "nameEn": "Confused",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000111,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 84,
+      "emoteStringId": "emoji-naughty",
+      "url": "https://high.rs/item?id=emoji-naughty&type=emote",
+      "nameAr": "حركة المشاكسة والخبث 😈",
+      "nameEn": "Naughty Devil",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000112,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 85,
+      "emoteStringId": "emote-shrink",
+      "url": "https://high.rs/item?id=emote-shrink&type=emote",
+      "nameAr": "انكماش وصغر الحجم 🔬",
+      "nameEn": "Shrink",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000113,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 86,
+      "emoteStringId": "idle-enthusiastic",
+      "url": "https://high.rs/item?id=idle-enthusiastic&type=emote",
+      "nameAr": "حماس وتشجيع كبير 🎉",
+      "nameEn": "Enthusiastic",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000114,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 87,
+      "emoteStringId": "emote-modelwalk",
+      "url": "https://high.rs/item?id=emote-modelwalk&type=emote",
+      "nameAr": "رقصة موديل 👠",
+      "nameEn": "Model Walk",
+      "category": "dance",
+      "triggerWord": "موديل",
+      "isTargeted": false,
+      "createdAt": 1789027000115,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 88,
+      "emoteStringId": "emote-scuba-dance",
+      "url": "https://high.rs/item?id=emote-scuba-dance&type=emote",
+      "nameAr": "رقصة سكوبا 🤿",
+      "nameEn": "Scuba Dance",
+      "category": "dance",
+      "triggerWord": "سكوبا",
+      "isTargeted": false,
+      "createdAt": 1789027000116,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 89,
+      "emoteStringId": "emote-hairsweep",
+      "url": "https://high.rs/item?id=emote-hairsweep&type=emote",
+      "nameAr": "تصفيف ومسح الشعر 💇",
+      "nameEn": "Hair Sweep",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000117,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 90,
+      "emoteStringId": "dance-true-heart",
+      "url": "https://high.rs/item?id=dance-true-heart&type=emote",
+      "nameAr": "رقصة القلب الصادق ❤️",
+      "nameEn": "True Heart",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000118,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 91,
+      "emoteStringId": "emote-theatrical",
+      "url": "https://high.rs/item?id=emote-theatrical&type=emote",
+      "nameAr": "رقصة مسرحية درامية 🎭",
+      "nameEn": "Theatrical Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000119,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 92,
+      "emoteStringId": "emote-punkguitar",
+      "url": "https://high.rs/item?id=emote-punkguitar&type=emote",
+      "nameAr": "رقصة كيتار 🎸",
+      "nameEn": "Punk Guitar",
+      "category": "action",
+      "triggerWord": "كيتار",
+      "isTargeted": false,
+      "createdAt": 1789027000120,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 93,
+      "emoteStringId": "sit-idle-laidBack",
+      "url": "https://high.rs/item?id=sit-idle-laidBack&type=emote",
+      "nameAr": "رقصة جلسة شاي ☕",
+      "nameEn": "Tea Session",
+      "category": "pose",
+      "triggerWord": "جلسة شاي",
+      "isTargeted": false,
+      "createdAt": 1789027000121,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 94,
+      "emoteStringId": "sit-idle-laidBack",
+      "url": "https://high.rs/item?id=sit-idle-laidBack&type=emote",
+      "nameAr": "رقصة rest 🛌",
+      "nameEn": "Rest Laid Back",
+      "category": "pose",
+      "triggerWord": "rest",
+      "isTargeted": false,
+      "createdAt": 1789027000122,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 95,
+      "emoteStringId": "emote-ghost-idle",
+      "url": "جوست https://high.rs/item?id=emote-ghost-idle&type=emote",
+      "nameAr": "رقصة #95 (emote-ghost-idle) 💃",
+      "nameEn": "emote-ghost-idle",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1790185728175,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 96,
+      "emoteStringId": "emote-pose10",
+      "url": "https://high.rs/item?id=emote-pose10&type=emote",
+      "nameAr": "وضعية عصرية 10 🕶️",
+      "nameEn": "Pose 10",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000096,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 97,
+      "emoteStringId": "emote-frustrated",
+      "url": "https://high.rs/item?id=emote-frustrated&type=emote",
+      "nameAr": "إحباط وتوتر شديد 😤",
+      "nameEn": "Frustrated",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000097,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 98,
+      "emoteStringId": "emote-bunnyhop",
+      "url": "https://high.rs/item?id=emote-bunnyhop&type=emote",
+      "nameAr": "رقصة ارنب 🐰",
+      "nameEn": "Bunny Hop",
+      "category": "dance",
+      "triggerWord": "ارنب",
+      "isTargeted": false,
+      "createdAt": 1789027000098,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 99,
+      "emoteStringId": "emote-greedy",
+      "url": "https://high.rs/item?id=emote-greedy&type=emote",
+      "nameAr": "رقصة الطمع والذهب 💰",
+      "nameEn": "Greedy Gold",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000099,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 100,
+      "emoteStringId": "emote-solo-tea-left",
+      "url": "https://high.rs/item?id=emote-solo-tea-left&type=emote",
+      "nameAr": "جلسة شاي فردية يسار 🍵",
+      "nameEn": "Solo Tea Left",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000100,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 101,
+      "emoteStringId": "emote-solo-tea-right",
+      "url": "https://high.rs/item?id=emote-solo-tea-right&type=emote",
+      "nameAr": "جلسة شاي فردية يمين 🫖",
+      "nameEn": "Solo Tea Right",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000101,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 102,
+      "emoteStringId": "https",
+      "url": "https",
+      "nameAr": "رقصة  (#102) 💃",
+      "nameEn": "https",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1791055149385,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 103,
+      "emoteStringId": "emote-wink-star",
+      "url": "https://high.rs/item?id=emote-wink-star&type=emote",
+      "nameAr": "غمزة النجوم اللامعة ✨",
+      "nameEn": "Wink Star",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000103,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 104,
+      "emoteStringId": "dance-russian",
+      "url": "https://high.rs/item?id=dance-russian&type=emote",
+      "nameAr": "رقصة روسية شعبية 🇷🇺",
+      "nameEn": "Russian Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000104,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 105,
+      "emoteStringId": "emote-snowball",
+      "url": "https://high.rs/item?id=emote-snowball&type=emote",
+      "nameAr": "رمي كرة ثلجية ☃️",
+      "nameEn": "Snowball Fight",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000105,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 106,
+      "emoteStringId": "emote-spiderman",
+      "url": "https://high.rs/item?id=emote-spiderman&type=emote",
+      "nameAr": "رقصة عنكبوت (سبايدرمان) 🕷️",
+      "nameEn": "Spiderman Move",
+      "category": "action",
+      "triggerWord": "عنكبوت",
+      "isTargeted": false,
+      "createdAt": 1789027000106,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 107,
+      "emoteStringId": "emote-sheephop",
+      "url": "https://high.rs/item?id=emote-sheephop&type=emote",
+      "nameAr": "قفزة الخروف اللطيفة 🐑",
+      "nameEn": "Sheep Hop",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000107,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 108,
+      "emoteStringId": "emoji-gagging",
+      "url": "https://high.rs/item?id=emoji-gagging&type=emote",
+      "nameAr": "حركة الغثيان 🤢",
+      "nameEn": "Gagging",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000108,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 109,
+      "emoteStringId": "emote-hot",
+      "url": "https://high.rs/item?id=emote-hot&type=emote",
+      "nameAr": "حر شديد وتعرق 🥵",
+      "nameEn": "Hot Sweat",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000109,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 111,
+      "emoteStringId": "emote-confused",
+      "url": "https://high.rs/item?id=emote-confused&type=emote",
+      "nameAr": "حيرة وعدم فهم ❓",
+      "nameEn": "Confused",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000111,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 112,
+      "emoteStringId": "emoji-naughty",
+      "url": "https://high.rs/item?id=emoji-naughty&type=emote",
+      "nameAr": "حركة المشاكسة والخبث 😈",
+      "nameEn": "Naughty Devil",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000112,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 113,
+      "emoteStringId": "emote-shrink",
+      "url": "https://high.rs/item?id=emote-shrink&type=emote",
+      "nameAr": "انكماش وصغر الحجم 🔬",
+      "nameEn": "Shrink",
+      "category": "action",
+      "isTargeted": false,
+      "createdAt": 1789027000113,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 114,
+      "emoteStringId": "idle-enthusiastic",
+      "url": "https://high.rs/item?id=idle-enthusiastic&type=emote",
+      "nameAr": "حماس وتشجيع كبير 🎉",
+      "nameEn": "Enthusiastic",
+      "category": "expression",
+      "isTargeted": false,
+      "createdAt": 1789027000114,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 115,
+      "emoteStringId": "emote-modelwalk",
+      "url": "https://high.rs/item?id=emote-modelwalk&type=emote",
+      "nameAr": "رقصة موديل 👠",
+      "nameEn": "Model Walk",
+      "category": "dance",
+      "triggerWord": "موديل",
+      "isTargeted": false,
+      "createdAt": 1789027000115,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 116,
+      "emoteStringId": "emote-scuba-dance",
+      "url": "https://high.rs/item?id=emote-scuba-dance&type=emote",
+      "nameAr": "رقصة سكوبا 🤿",
+      "nameEn": "Scuba Dance",
+      "category": "dance",
+      "triggerWord": "سكوبا",
+      "isTargeted": false,
+      "createdAt": 1789027000116,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 117,
+      "emoteStringId": "emote-hairsweep",
+      "url": "https://high.rs/item?id=emote-hairsweep&type=emote",
+      "nameAr": "تصفيف ومسح الشعر 💇",
+      "nameEn": "Hair Sweep",
+      "category": "pose",
+      "isTargeted": false,
+      "createdAt": 1789027000117,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 118,
+      "emoteStringId": "dance-true-heart",
+      "url": "https://high.rs/item?id=dance-true-heart&type=emote",
+      "nameAr": "رقصة القلب الصادق ❤️",
+      "nameEn": "True Heart",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000118,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 119,
+      "emoteStringId": "emote-theatrical",
+      "url": "https://high.rs/item?id=emote-theatrical&type=emote",
+      "nameAr": "رقصة مسرحية درامية 🎭",
+      "nameEn": "Theatrical Dance",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1789027000119,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 120,
+      "emoteStringId": "emote-kissing",
+      "url": "https://high.rs/item?id=emote-kissing&type=emote",
+      "nameAr": "رقصة #120 (emote-kissing) 💃",
+      "nameEn": "emote-kissing",
+      "triggerWord": "كيتار",
+      "category": "dance",
+      "isTargeted": false,
+      "createdAt": 1790238166859,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 121,
+      "emoteStringId": "sit-idle-laidBack",
+      "url": "https://high.rs/item?id=sit-idle-laidBack&type=emote",
+      "nameAr": "رقصة جلسة شاي ☕",
+      "nameEn": "Tea Session",
+      "category": "pose",
+      "triggerWord": "جلسة شاي",
+      "isTargeted": false,
+      "createdAt": 1789027000121,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 122,
+      "emoteStringId": "sit-idle-laidBack",
+      "url": "https://high.rs/item?id=sit-idle-laidBack&type=emote",
+      "nameAr": "رقصة rest 🛌",
+      "nameEn": "Rest Laid Back",
+      "category": "pose",
+      "triggerWord": "rest",
+      "isTargeted": false,
+      "createdAt": 1789027000122,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 124,
+      "emoteStringId": "emote-kicking",
+      "url": "https://high.rs/item?id=emote-kicking&type=emote",
+      "nameAr": "رقصة الركل (ركل) 🦵",
+      "nameEn": "Kicking",
+      "category": "action",
+      "triggerWord": "ركل",
+      "isTargeted": false,
+      "createdAt": 1789027000124,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": 125,
+      "emoteStringId": "emote-death",
+      "url": "https://high.rs/item?id=emote-death&type=emote",
+      "nameAr": "رقصة السقوط والموت (مركول) 😵",
+      "nameEn": "Death Fallen",
+      "category": "action",
+      "triggerWord": "مركول",
+      "isTargeted": false,
+      "createdAt": 1789027000125,
+      "createdBy": "XZRZo_oBANX"
+    }
+  ],
+  "emoteLimit": {
+    "enabled": false,
+    "maxLimit": 120,
+    "limitMessage": "⚠️ عفواً @{user}، لا توجد رقصة مسجلة أعلى من رقم {max} في الغرفة!"
+  },
+  "botPermanentDance": {
+    "enabled": true,
+    "emoteStringId": "dance-duckwalk",
+    "emoteNumber": 41,
+    "intervalSeconds": 12
+  },
+  "equippedItemIds": [],
+  "activeColorPalettes": {
+    "skin": 0,
+    "hair": 0,
+    "eyebrow": 0
+  },
+  "isSilenced": false,
+  "danceZones": {
+    "1": {
+      "id": 1,
+      "x": 13.46,
+      "y": 0.25,
+      "z": 25.56,
+      "radius": 1.1,
+      "setBy": "XZRZo_oBANX",
+      "createdAt": 1788986095065
+    }
+  },
+  "roomId": "6a8384f47274f12818f7d176",
+  "aiChatEnabled": false,
+  "jailedUsers": {},
+  "customOutfits": [
+    {
+      "id": "custom_1789074974049_50",
+      "num": 80,
+      "name": "80:ممياء",
+      "rawName": "ممياء",
+      "description": "طقم محفوظ ومستضاف لجميع البوتات بطلب من مالك الغرفة @XZRZo_oBANX",
+      "itemIds": [
+        "body-flesh",
+        "handbag-n_mummyplush",
+        "shoes-n_mummyslippers",
+        "shirt-n_mummyjacket",
+        "hat-n_mummyhat_3",
+        "pants-n_mummypants"
+      ],
+      "createdAt": 1789074974049,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": "custom_1789216861911_182",
+      "num": 200,
+      "name": "200:بنت زوينة",
+      "rawName": "بنت زوينة",
+      "description": "طقم محفوظ ومستضاف لجميع البوتات بطلب من مالك الغرفة @XZRZo_oBANX",
+      "itemIds": [
+        "body-flesh",
+        "shirt-n_mayflowersudcskypass2023ethengammer222sweater",
+        "pants-n_starteritems2019cuffedjeansblack",
+        "shoes-n_whitelaceupdans",
+        "glasses-n_starteritems201roundframesbrown",
+        "hat-n_decemberdailies2017reindeerheadphone_1",
+        "bag-n_sagdailies2019arrows",
+        "hair_back-n_basic2020overshoulderstraightbangs",
+        "hair_front-n_basic2020overshoulderstraightbangs"
+      ],
+      "createdAt": 1789216861911,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": "custom_1789217017924_421",
+      "num": 201,
+      "name": "201:بنت زوينة",
+      "rawName": "بنت زوينة",
+      "description": "طقم محفوظ ومستضاف لجميع البوتات بطلب من مالك الغرفة @XZRZo_oBANX",
+      "itemIds": [
+        "body-flesh",
+        "shirt-n_wakeupudcskypass2023tvmlissatrapdumplingtop",
+        "pants-n_heartmartgrab2023sweatshorts",
+        "shoes-n_items2021redcreepers",
+        "glasses-n_starteritems201roundframesbrown",
+        "hat-n_decemberdailies2017reindeerheadphone_1",
+        "bag-n_sagdailies2019arrows",
+        "hair_back-n_basic2020overshoulderstraightbangs",
+        "hair_front-n_basic2020overshoulderstraightbangs",
+        "tattoo-n_authenticallyyouudc2024spookyimpcurvesnrolls"
+      ],
+      "createdAt": 1789217017924,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": "custom_1790177094051_95",
+      "num": 206,
+      "name": "206:بوت دهبي",
+      "rawName": "بوت دهبي",
+      "description": "طقم محفوظ ومستضاف لجميع البوتات بطلب من مالك الغرفة @XZRZo_oBANX",
+      "itemIds": [
+        "body-flesh",
+        "shirt-n_highrisetroopersvillains2017lustortop",
+        "pants-n_highrisetroopervillains2017lustorpants",
+        "shoes-n_highrisetrooperviallians2017lustorboots",
+        "glasses-n_starteritems201roundframesbrown",
+        "hat-n_highrisetroopervillains2017lustorhelmet_3",
+        "bag-n_highrisetroopervillains2017revoltacape",
+        "hair_back-n_basic2020overshoulderstraightbangs",
+        "hair_front-n_basic2020overshoulderstraightbangs",
+        "tattoo-n_authenticallyyouudc2024spookyimpcurvesnrolls",
+        "handbag-n_highrisetroopervillains2017lustorsword"
+      ],
+      "createdAt": 1790177094051,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": "custom_1790190541182_351",
+      "num": 207,
+      "name": "207:ولد بيض",
+      "rawName": "ولد بيض",
+      "description": "طقم محفوظ ومستضاف لجميع البوتات بطلب من مالك الغرفة @XZRZo_oBANX",
+      "itemIds": [
+        "body-flesh",
+        "shirt-n_starteritems2019maletshirtwhite",
+        "pants-n_dailyquest2025kireylovebrownp",
+        "shoes-n_chaseitems2024sneakersallwhite",
+        "eye-n_animecollection2018bishoneneyes",
+        "eyebrow-n_basic2018newbrows07",
+        "mouth-n_octhrsupport2024sweetlips",
+        "nose-n_01",
+        "freckle-n_basic2018freckle22",
+        "hat-n_summerriseudc2026set2araanushatblack",
+        "bag-n_dailyquest2024sleevespink"
+      ],
+      "createdAt": 1790190541182,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": "custom_1790410472147_190",
+      "num": 208,
+      "name": "208:ممياء",
+      "rawName": "ممياء",
+      "description": "طقم محفوظ ومستضاف لجميع البوتات بطلب من مالك الغرفة @XZRZo_oBANX",
+      "itemIds": [
+        "body-flesh",
+        "shirt-n_mummyjacket",
+        "pants-n_mummypants",
+        "shoes-n_mummyslippers",
+        "eyes-n_sadspring2020koreeyes",
+        "eyebrow-n_basic2018newbrows07",
+        "mouth-n_octhrsupport2024sweetlips",
+        "nose-n_01",
+        "freckle-n_basic2018freckle22",
+        "hat-n_mummyhat_3",
+        "bag-n_dailyquest2024sleevespink",
+        "handbag-n_mummyplush"
+      ],
+      "createdAt": 1790410472147,
+      "createdBy": "XZRZo_oBANX"
+    },
+    {
+      "id": "custom_1790412510709_896",
+      "num": 209,
+      "name": "209:ولد اسود",
+      "rawName": "ولد اسود",
+      "description": "طقم محفوظ ومستضاف لجميع البوتات بطلب من مالك الغرفة @XZRZo_oBANX",
+      "itemIds": [
+        "body-flesh",
+        "eyebrow-n_12",
+        "eye-vip_n_01",
+        "shirt-novemberdailies2021blackoversizedsweater",
+        "pants-n_customcurrencygrab2022athleticshorts",
+        "tattoo-n_bpositive2022muscularlegs",
+        "shoes-n_items2021redcreepers",
+        "hair_front-m_22",
+        "hair_back-n_malenew02",
+        "nose-n_01_b",
+        "mouth-basic2018thinround",
+        "freckle-n_registrationavatars2023contour",
+        "hat-n_room32019hoodandcapblack_1"
+      ],
+      "createdAt": 1790412510709,
+      "createdBy": "XZRZo_oBANX"
+    }
+  ],
+  "protectedUsers": []
+}

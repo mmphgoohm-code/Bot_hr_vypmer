@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "engineName": "Highrise Clothing Engine Config",
+  "websocket": {
+    "requestType": "OutfitRequest",
+    "payloadTemplate": {
+      "_type": "OutfitRequest",
+      "outfit": [
+        {
+          "id": "item_id_here",
+          "active": true
+        }
+      ],
+      "rid": "outfit_update_123456"
+    }
+  },
+  "categoryPrefixes": {
+    "shirt": "قميص / جاكيت",
+    "pants": "بنطال / بيكيني",
+    "shoes": "أحذية",
+    "hair_front": "شعر أمامي",
+    "hair_back": "شعر خلفي",
+    "glasses": "نظارات",
+    "bag": "حقيبة / أورا",
+    "handbag": "إكسسوار يد",
+    "gloves": "قفازات",
+    "hat": "قبعة",
+    "eye": "عيون",
+    "eyebrow": "حواجب",
+    "mouth": "فم / شفاه",
+    "nose": "أنف",
+    "freckle": "ملامح / كنتور",
+    "body": "بشرة الأساس",
+    "fullsuit": "بدلة كاملة",
+    "sock": "جوارب",
+    "watch": "ساعة",
+    "earrings": "أقراط"
+  },
+  "defaultOutfitItems": [
+    { "id": "body-flesh", "active": true },
+    { "id": "eye-n_decturquoise2020turquoiseeyes", "active": true },
+    { "id": "eyebrow-n_dailyquest2024cutbrows", "active": true },
+    { "id": "nose-n_01", "active": true },
+    { "id": "mouth-n_aprilfoolsinvisible2020mouth", "active": true },
+    { "id": "freckle-n_registrationavatars2023contour", "active": true },
+    { "id": "hair_front-n_arcticfriendsskypass2022frozentipsmale", "active": true },
+    { "id": "hair_back-n_arcticfriendsskypass2022frozentipsmale", "active": true },
+    { "id": "shirt-n_dailyfallscarfjacket", "active": true },
+    { "id": "pants-n_2016snowboardpants", "active": true },
+    { "id": "shoes-n_2016snowboardbootsblack", "active": true },
+    { "id": "gloves-n_casinobothands", "active": true },
+    { "id": "hat-n_brucebothead_3", "active": true }
+  ],
+  "chatCommands": {
+    "equipItem": {
+      "keywords": ["تلبس", "لبس", "البس", "تجهيز"],
+      "usage": "!تلبس [رابط القطعة أو معرفها]",
+      "example": "!تلبس https://high.rs/item?id=shirt-n_hmjacketred&type=clothing"
+    },
+    "unequipCategory": {
+      "keywords": ["تنزيل", "شيل", "اقلع", "حذف"],
+      "usage": "!تنزيل [اسم القسم مثل قميص أو شعر أو حذاء]",
+      "example": "!تنزيل شعر"
+    },
+    "applyPreset": {
+      "keywords": ["طقم", "بدلة", "ستايل"],
+      "usage": "!طقم [رقم الطقم أو اسمه]",
+      "example": "!طقم 1"
+    },
+    "changeColor": {
+      "keywords": ["لون", "الوان", "صباغة"],
+      "usage": "!لون [اسم القطعة] [كود اللون]",
+      "example": "!لون شعر #FF0000"
+    }
+  }
+}

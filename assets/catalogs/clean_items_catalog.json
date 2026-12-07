@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "body-flesh",
+    "nameAr": "بشرة البوت (فتح الأساس)",
+    "category": "بشرة",
+    "url": "https://high.rs/item?id=body-flesh&type=clothing"
+  },
+  {
+    "id": "shirt-n_hmjacketred",
+    "nameAr": "جاكيت البدلة الأنيقة 🧥",
+    "category": "قميص / جاكيت",
+    "url": "https://high.rs/item?id=shirt-n_hmjacketred&type=clothing"
+  },
+  {
+    "id": "bag-n_junepicnicskypassudc2023cozypicnicshirt",
+    "nameAr": "معطف قميص النزهة الصيفية 🧥👔",
+    "category": "حقيبة / معطف",
+    "url": "https://high.rs/item?id=bag-n_junepicnicskypassudc2023cozypicnicshirt&type=clothing"
+  },
+  {
+    "id": "pants-n_gothanchorstore2022cargopants",
+    "nameAr": "بنطال كارجو أسود عصري 👖",
+    "category": "بنطال",
+    "url": "https://high.rs/item?id=pants-n_gothanchorstore2022cargopants&type=clothing"
+  },
+  {
+    "id": "shoes-n_converse",
+    "nameAr": "حذاء كلاسيك كونفرس 👟",
+    "category": "أحذية",
+    "url": "https://high.rs/item?id=shoes-n_converse&type=clothing"
+  },
+  {
+    "id": "glasses-n_room12019halfrimwhite",
+    "nameAr": "نظارات إطار نصف أبيض 👓",
+    "category": "نظارات",
+    "url": "https://high.rs/item?id=glasses-n_room12019halfrimwhite&type=clothing"
+  },
+  {
+    "id": "hair_front-n_casualteenskypass2021shortcurls",
+    "nameAr": "شعر كيرلي مجعد أمامي 💇‍♂️",
+    "category": "شعر أمامي",
+    "url": "https://high.rs/item?id=hair_front-n_casualteenskypass2021shortcurls&type=clothing"
+  },
+  {
+    "id": "hair_back-n_casualteenskypass2021shortcurls",
+    "nameAr": "شعر كيرلي مجعد خلفي 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-n_casualteenskypass2021shortcurls&type=clothing"
+  },
+  {
+    "id": "eye-n_animecollection2018bishoneneyes",
+    "nameAr": "عيون أنمي جذابة 👁️",
+    "category": "عيون",
+    "url": "https://high.rs/item?id=eye-n_animecollection2018bishoneneyes&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_basic2018newbrows07",
+    "nameAr": "حواجب حادة 🤨",
+    "category": "حواجب",
+    "url": "https://high.rs/item?id=eyebrow-n_basic2018newbrows07&type=clothing"
+  },
+  {
+    "id": "mouth-n_octhrsupport2024sweetlips",
+    "nameAr": "فم مفتوح مبتسم 👄",
+    "category": "فم",
+    "url": "https://high.rs/item?id=mouth-n_octhrsupport2024sweetlips&type=clothing"
+  },
+  {
+    "id": "nose-n_01",
+    "nameAr": "أنف كلاسيكي 👃",
+    "category": "أنف",
+    "url": "https://high.rs/item?id=nose-n_01&type=clothing"
+  },
+  {
+    "id": "freckle-n_basic2018freckle22",
+    "nameAr": "نمش وملامح ناعمة ✨",
+    "category": "فركل / ملامح",
+    "url": "https://high.rs/item?id=freckle-n_basic2018freckle22&type=clothing"
+  },
+  {
+    "id": "shirt-n_swimwear2018blackhaltertop",
+    "nameAr": "توب بحري أسود 👙🖤",
+    "category": "توب / قميص",
+    "url": "https://high.rs/item?id=shirt-n_swimwear2018blackhaltertop&type=clothing"
+  },
+  {
+    "id": "pants-n_swimwear2018blacktiebikinibottom",
+    "nameAr": "بيكيني بحري أسود 🩲🖤",
+    "category": "بنطال / بيكيني",
+    "url": "https://high.rs/item?id=pants-n_swimwear2018blacktiebikinibottom&type=clothing"
+  },
+  {
+    "id": "hair_front-n_octhrsupport2024halfgrabshort",
+    "nameAr": "شعر أمامي مميز 💇‍♀️",
+    "category": "شعر أمامي",
+    "url": "https://high.rs/item?id=hair_front-n_octhrsupport2024halfgrabshort&type=clothing"
+  },
+  {
+    "id": "hair_back-n_octhrsupport2024halfgrabshort",
+    "nameAr": "شعر خلفي مميز 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-n_octhrsupport2024halfgrabshort&type=clothing"
+  },
+  {
+    "id": "eye-n_octhrsupport2024almond",
+    "nameAr": "عيون اللوزية المميزة 👁️",
+    "category": "عيون",
+    "url": "https://high.rs/item?id=eye-n_octhrsupport2024almond&type=clothing"
+  },
+  {
+    "id": "nose-n_octhrsupport2024blushednose",
+    "nameAr": "أنف محمر كيوت 👃",
+    "category": "أنف",
+    "url": "https://high.rs/item?id=nose-n_octhrsupport2024blushednose&type=clothing"
+  },
+  {
+    "id": "freckle-n_registrationavatars2023contour",
+    "nameAr": "تحديد الكنتور والوجه ✨",
+    "category": "فركل / ملامح",
+    "url": "https://high.rs/item?id=freckle-n_registrationavatars2023contour&type=clothing"
+  },
+  {
+    "id": "handbag-n_room22019rose",
+    "nameAr": "وردة يد حمراء أنيقة 🌹",
+    "category": "إكسسوار يد",
+    "url": "https://high.rs/item?id=handbag-n_room22019rose&type=clothing"
+  },
+  {
+    "id": "glasses-n_starteritems201roundframesbrown",
+    "nameAr": "نظارات دائرية 👓",
+    "category": "نظارات",
+    "url": "https://high.rs/item?id=glasses-n_starteritems201roundframesbrown&type=clothing"
+  },
+  {
+    "id": "shoes-n_videorewards2021blacksandals",
+    "nameAr": "حذاء صندل أسود 👟",
+    "category": "أحذية",
+    "url": "https://high.rs/item?id=shoes-n_videorewards2021blacksandals&type=clothing"
+  },
+  {
+    "id": "hair_front-n_malenew16",
+    "nameAr": "شعر رجالي أمامي 💇‍♂️",
+    "category": "شعر أمامي",
+    "url": "https://high.rs/item?id=hair_front-n_malenew16&type=clothing"
+  },
+  {
+    "id": "hair_back-n_malenew16",
+    "nameAr": "شعر رجالي خلفي 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-n_malenew16&type=clothing"
+  },
+  {
+    "id": "shirt-n_fastfoodskypass2023burgersweater",
+    "nameAr": "سويتر البرجر والجاكيت الأسود 🍔🖤",
+    "category": "قميص / سويتر",
+    "url": "https://high.rs/item?id=shirt-n_fastfoodskypass2023burgersweater&type=clothing"
+  },
+  {
+    "id": "pants-n_friendlymonstersmarchskypass2022patchedpants",
+    "nameAr": "بنطال مزخرف وممزق عصري 👖",
+    "category": "بنطال",
+    "url": "https://high.rs/item?id=pants-n_friendlymonstersmarchskypass2022patchedpants&type=clothing"
+  },
+  {
+    "id": "shoes-n_whitelaceupdans",
+    "nameAr": "حذاء أبيض برباط 👟",
+    "category": "أحذية",
+    "url": "https://high.rs/item?id=shoes-n_whitelaceupdans&type=clothing"
+  },
+  {
+    "id": "eye-m_01bs",
+    "nameAr": "عيون ولد كلاسيكية 👁️",
+    "category": "عيون",
+    "url": "https://high.rs/item?id=eye-m_01bs&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_octhrsupport2024brashedbrows",
+    "nameAr": "حواجب مرتفعة 🤨",
+    "category": "حواجب",
+    "url": "https://high.rs/item?id=eyebrow-n_octhrsupport2024brashedbrows&type=clothing"
+  },
+  {
+    "id": "hat-n_octhrsupport2024pinkcap",
+    "nameAr": "قبعة كاب وردية أنيقة 🧢💗",
+    "category": "قبعة",
+    "url": "https://high.rs/item?id=hat-n_octhrsupport2024pinkcap&type=clothing"
+  },
+  {
+    "id": "shirt-n_octhrsupport2024pinkshirtnskirt",
+    "nameAr": "قميص وتنورة وردية أنيقة 👚",
+    "category": "قميص وتنورة",
+    "url": "https://high.rs/item?id=shirt-n_octhrsupport2024pinkshirtnskirt&type=clothing"
+  },
+  {
+    "id": "bag-n_emeralddaily2020thekitty",
+    "nameAr": "حقيبة القطة الكيوت 👜🐱",
+    "category": "حقيبة",
+    "url": "https://high.rs/item?id=bag-n_emeralddaily2020thekitty&type=clothing"
+  },
+  {
+    "id": "shoes-n_octhrsupport2024pinkplatformwhitepantys",
+    "nameAr": "حذاء كعب وردي مع كولون 👠",
+    "category": "أحذية",
+    "url": "https://high.rs/item?id=shoes-n_octhrsupport2024pinkplatformwhitepantys&type=clothing"
+  },
+  {
+    "id": "hair_front-n_gothatlantis2021malehair",
+    "nameAr": "شعر قوطي أسود أمامي 💇‍♂️",
+    "category": "شعر أمامي",
+    "url": "https://high.rs/item?id=hair_front-n_gothatlantis2021malehair&type=clothing"
+  },
+  {
+    "id": "shirt-n_weddingbubblegrab2022shortpinkdresscurvy",
+    "nameAr": "فستان وردي فاخر 👗",
+    "category": "فستان / قميص",
+    "url": "https://high.rs/item?id=shirt-n_weddingbubblegrab2022shortpinkdresscurvy&type=clothing"
+  },
+  {
+    "id": "bag-n_opaldailies2020blackopalstaraura",
+    "nameAr": "أورا هالة أوبال الساطعة 💫✨",
+    "category": "حقيبة / أورا",
+    "url": "https://high.rs/item?id=bag-n_opaldailies2020blackopalstaraura&type=clothing"
+  },
+  {
+    "id": "pants-n_subscribercontentrecolors2024pinstripeschainpantswhitever",
+    "nameAr": "بنطال أبيض بسلسلة أنيقة 👖",
+    "category": "بنطال",
+    "url": "https://high.rs/item?id=pants-n_subscribercontentrecolors2024pinstripeschainpantswhitever&type=clothing"
+  },
+  {
+    "id": "shoes-n_pixelshoespink",
+    "nameAr": "حذاء بكسل وردي 👟",
+    "category": "أحذية",
+    "url": "https://high.rs/item?id=shoes-n_pixelshoespink&type=clothing"
+  },
+  {
+    "id": "hair_back-n_hrideas2026prestigemusewaves",
+    "nameAr": "شعر خلفي أمواج مميز 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-n_hrideas2026prestigemusewaves&type=clothing"
+  },
+  {
+    "id": "eye-n_decturquoise2020turquoiseeyes",
+    "nameAr": "عيون تركواز ساطعة 👁️",
+    "category": "عيون",
+    "url": "https://high.rs/item?id=eye-n_decturquoise2020turquoiseeyes&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_dailyquest2024cutbrows",
+    "nameAr": "حواجب مميزة 🤨",
+    "category": "حواجب",
+    "url": "https://high.rs/item?id=eyebrow-n_dailyquest2024cutbrows&type=clothing"
+  },
+  {
+    "id": "shoes-n_2016snowboardbootsblack",
+    "nameAr": "حذاء أسود فاخر 👟",
+    "category": "أحذية",
+    "url": "https://high.rs/item?id=shoes-n_2016snowboardbootsblack&type=clothing"
+  },
+  {
+    "id": "gloves-n_casinobothands",
+    "nameAr": "قفازات الكازينو الذهبية 🧤",
+    "category": "قفازات",
+    "url": "https://high.rs/item?id=gloves-n_casinobothands&type=clothing"
+  },
+  {
+    "id": "shirt-n_dailyfallscarfjacket",
+    "nameAr": "جاكيت المحارب الشتوي 🧥",
+    "category": "جاكيت",
+    "url": "https://high.rs/item?id=shirt-n_dailyfallscarfjacket&type=clothing"
+  },
+  {
+    "id": "pants-n_2016snowboardpants",
+    "nameAr": "بنطال التزلج القوي 👖",
+    "category": "بنطال",
+    "url": "https://high.rs/item?id=pants-n_2016snowboardpants&type=clothing"
+  },
+  {
+    "id": "hair_front-n_arcticfriendsskypass2022frozentipsmale",
+    "nameAr": "شعر ثلجي حاد 💇‍♂️",
+    "category": "شعر أمامي",
+    "url": "https://high.rs/item?id=hair_front-n_arcticfriendsskypass2022frozentipsmale&type=clothing"
+  },
+  {
+    "id": "hair_back-n_arcticfriendsskypass2022frozentipsmale",
+    "nameAr": "شعر ثلجي خلفي 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-n_arcticfriendsskypass2022frozentipsmale&type=clothing"
+  },
+  {
+    "id": "shoes-n_room32019socksneakersgrey",
+    "nameAr": "حذاء فضائي رمادي 👟",
+    "category": "أحذية",
+    "url": "https://high.rs/item?id=shoes-n_room32019socksneakersgrey&type=clothing"
+  },
+  {
+    "id": "handbag-n_MothersDay2018bouquet",
+    "nameAr": "باقة ورد ملكية 💐",
+    "category": "إكسسوار",
+    "url": "https://high.rs/item?id=handbag-n_MothersDay2018bouquet&type=clothing"
+  },
+  {
+    "id": "nose-n_basic2018newnose05",
+    "nameAr": "أنف كلاسيكي 👃",
+    "category": "أنف",
+    "url": "https://high.rs/item?id=nose-n_basic2018newnose05&type=clothing"
+  },
+  {
+    "id": "mouth-basic2018chippermouth",
+    "nameAr": "فم مبتسم 👄",
+    "category": "فم",
+    "url": "https://high.rs/item?id=mouth-basic2018chippermouth&type=clothing"
+  },
+  {
+    "id": "freckle-n_basic2018freckle04",
+    "nameAr": "نمش خفيف ✨",
+    "category": "فركل",
+    "url": "https://high.rs/item?id=freckle-n_basic2018freckle04&type=clothing"
+  },
+  {
+    "id": "fullsuit-n_eastershop2021overalls",
+    "nameAr": "بدلة الأوفرول (Overalls) 👗",
+    "category": "بدلة",
+    "url": "https://high.rs/item?id=fullsuit-n_eastershop2021overalls&type=clothing"
+  },
+  {
+    "id": "mouth-n_aprilfoolsinvisible2020mouth",
+    "nameAr": "الفم الشفاف الخاص 👄",
+    "category": "فم",
+    "url": "https://high.rs/item?id=mouth-n_aprilfoolsinvisible2020mouth&type=clothing"
+  },
+  {
+    "id": "hat-n_brucebothead_3",
+    "nameAr": "قبعة رأس البوت الروبوتية 🤖",
+    "category": "قبعة",
+    "url": "https://high.rs/item?id=hat-n_brucebothead_3&type=clothing"
+  },
+  {
+    "id": "shirt-n_room32019denimjackethoodie",
+    "nameAr": "جاكيت هودي جينز كاجوال",
+    "name": "Denim Hoodie Jacket",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_room32019denimjackethoodie&type=clothing"
+  },
+  {
+    "id": "pants-n_starteritems2019cuffedjeanswhite",
+    "nameAr": "جينز أبيض كلاسيك",
+    "name": "White Cuffed Jeans",
+    "category": "pants",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=pants-n_starteritems2019cuffedjeanswhite&type=clothing"
+  },
+  {
+    "id": "hat-n_room32019riserbeaniewhite_1",
+    "nameAr": "بيني رايزر بيضاء",
+    "name": "White Riser Beanie",
+    "category": "hat",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hat-n_room32019riserbeaniewhite_1&type=clothing"
+  },
+  {
+    "id": "shirt-n_gamerskypass2022ggshirt",
+    "nameAr": "تيشيرت قيمينغ GG",
+    "name": "GG Gamer Tee",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_gamerskypass2022ggshirt&type=clothing"
+  },
+  {
+    "id": "hair_front-n_juneteenth2022blu3rav3nminitwists",
+    "nameAr": "شعر ميني تويست أنيق",
+    "name": "Mini Twists",
+    "category": "hair",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hair_front-n_juneteenth2022blu3rav3nminitwists&type=clothing"
+  },
+  {
+    "id": "necklace-n_room32019headphones",
+    "nameAr": "سماعات ديجي حول الرقبة",
+    "name": "DJ Headphones",
+    "category": "necklace",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=necklace-n_room32019headphones&type=clothing"
+  },
+  {
+    "id": "hair_front-n_malenew05",
+    "nameAr": "شعر قصير كلاسيكي",
+    "name": "Classic Short Cut",
+    "category": "hair",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hair_front-n_malenew05&type=clothing"
+  },
+  {
+    "id": "eye-n_basic2018goldshadow",
+    "nameAr": "عيون بظلال ذهبية",
+    "name": "Gold Shadow Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-n_basic2018goldshadow&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_12",
+    "nameAr": "حواجب كلاسيك",
+    "name": "Classic Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_12&type=clothing"
+  },
+  {
+    "id": "mouth-vip_n_01",
+    "nameAr": "ابتسامة واثقة",
+    "name": "VIP Confident Mouth",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-vip_n_01&type=clothing"
+  },
+  {
+    "id": "freckle-n_westerncountrymusic2021cleftchin",
+    "nameAr": "غمازة ذقن جذابة",
+    "name": "Cleft Chin",
+    "category": "freckle",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=freckle-n_westerncountrymusic2021cleftchin&type=clothing"
+  },
+  {
+    "id": "shoes-n_sneakers",
+    "nameAr": "سنيكرز كلاسيكي",
+    "name": "Classic SF Sneakers",
+    "category": "shoes",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shoes-n_sneakers&type=clothing"
+  },
+  {
+    "id": "hair_front-n_gluttonygrab2020messyboyhair",
+    "nameAr": "شعر فوضوي شبابي",
+    "name": "Messy Boy Hair",
+    "category": "hair",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hair_front-n_gluttonygrab2020messyboyhair&type=clothing"
+  },
+  {
+    "id": "mouth-basic2018openfullpeaked",
+    "nameAr": "فم مفتوح متفائل",
+    "name": "Open Peaked Mouth",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-basic2018openfullpeaked&type=clothing"
+  },
+  {
+    "id": "gloves-n_streetriseudc2026set9inkandembercuffs",
+    "nameAr": "أساور إنك آند إمبر الحجرية",
+    "name": "Ink & Ember Cuffs",
+    "category": "gloves",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=gloves-n_streetriseudc2026set9inkandembercuffs&type=clothing"
+  },
+  {
+    "id": "eye-vip_n_04",
+    "nameAr": "عيون جريئة",
+    "name": "Bold Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-vip_n_04&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_30",
+    "nameAr": "حواجب عريضة",
+    "name": "Bold Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_30&type=clothing"
+  },
+  {
+    "id": "mouth-vip_n_03",
+    "nameAr": "شفاه كلاسيكية",
+    "name": "VIP Classic Lips",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-vip_n_03&type=clothing"
+  },
+  {
+    "id": "nose-n_01_b",
+    "nameAr": "أنف طبيعي",
+    "name": "Natural Nose",
+    "category": "nose",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=nose-n_01_b&type=clothing"
+  },
+  {
+    "id": "freckle-vip_n_01",
+    "nameAr": "تحديد وجه أنيق",
+    "name": "VIP Face Accent",
+    "category": "freckle",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=freckle-vip_n_01&type=clothing"
+  },
+  {
+    "id": "pants-n_tanjoggerpants",
+    "nameAr": "بنطال جوغر رملي",
+    "name": "Tan Jogger Pants",
+    "category": "pants",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=pants-n_tanjoggerpants&type=clothing"
+  },
+  {
+    "id": "shoes-n_sneakerscanvas_tan",
+    "nameAr": "سنيكرز قماش رملي",
+    "name": "Tan Canvas Sneakers",
+    "category": "shoes",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shoes-n_sneakerscanvas_tan&type=clothing"
+  },
+  {
+    "id": "eye-n_basic2018malesquaresleepy",
+    "nameAr": "عيون كلاسيكية هادئة",
+    "name": "Sleepy Classic Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-n_basic2018malesquaresleepy&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_13",
+    "nameAr": "حواجب طبيعية",
+    "name": "Natural Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_13&type=clothing"
+  },
+  {
+    "id": "mouth-n_05",
+    "nameAr": "ابتسامة دافئة",
+    "name": "Warm Smile",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-n_05&type=clothing"
+  },
+  {
+    "id": "nose-n_25",
+    "nameAr": "أنف شبابي",
+    "name": "Youth Nose",
+    "category": "nose",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=nose-n_25&type=clothing"
+  },
+  {
+    "id": "shirt-n_virgo2019virgojacket",
+    "nameAr": "سترة منفوخة فيرغو",
+    "name": "Virgo Puffer Jacket",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_virgo2019virgojacket&type=clothing"
+  },
+  {
+    "id": "eye-n_basic2018femalesquaredownturned",
+    "nameAr": "عيون ناعمة دافئة",
+    "name": "Soft Square Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-n_basic2018femalesquaredownturned&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_28",
+    "nameAr": "حواجب مرسومة",
+    "name": "Defined Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_28&type=clothing"
+  },
+  {
+    "id": "mouth-n_20",
+    "nameAr": "ملامح هادئة",
+    "name": "Quiet Mouth",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-n_20&type=clothing"
+  },
+  {
+    "id": "nose-n_22",
+    "nameAr": "أنف ناعم",
+    "name": "Soft Nose",
+    "category": "nose",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=nose-n_22&type=clothing"
+  },
+  {
+    "id": "freckle-n_worstdayeverskypass2022loserfacetat",
+    "nameAr": "تاتو وجه شبابي",
+    "name": "Face Tattoo",
+    "category": "freckle",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=freckle-n_worstdayeverskypass2022loserfacetat&type=clothing"
+  },
+  {
+    "id": "shirt-n_videorewards2021whitetanktop",
+    "nameAr": "تانك توب صيفي أبيض",
+    "name": "White Tank Top",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_videorewards2021whitetanktop&type=clothing"
+  },
+  {
+    "id": "pants-n_swimwear2018tealshorttrunks",
+    "nameAr": "شورت ترانك تركوازي",
+    "name": "Teal Short Trunks",
+    "category": "pants",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=pants-n_swimwear2018tealshorttrunks&type=clothing"
+  },
+  {
+    "id": "hair_front-n_goldilocksgrab2021bleachedwaves",
+    "nameAr": "أمواج شقراء ذهبية",
+    "name": "Bleached Waves",
+    "category": "hair",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hair_front-n_goldilocksgrab2021bleachedwaves&type=clothing"
+  },
+  {
+    "id": "hat-n_septskypass2021whispybangs_1",
+    "nameAr": "غرة خفيفة أنيقة",
+    "name": "Whispy Bangs",
+    "category": "hat",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hat-n_septskypass2021whispybangs_1&type=clothing"
+  },
+  {
+    "id": "eye-vipnew_f_05",
+    "nameAr": "عيون ساطعة زرقاء",
+    "name": "Bright Blue Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-vipnew_f_05&type=clothing"
+  },
+  {
+    "id": "eyebrow-vip_n_01",
+    "nameAr": "حواجب مميزة ناعمة",
+    "name": "VIP Soft Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-vip_n_01&type=clothing"
+  },
+  {
+    "id": "mouth-vip_f_01",
+    "nameAr": "ابتسامة رقيقة",
+    "name": "Gentle Smile",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-vip_f_01&type=clothing"
+  },
+  {
+    "id": "nose-n_21",
+    "nameAr": "أنف صغير",
+    "name": "Small Nose",
+    "category": "nose",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=nose-n_21&type=clothing"
+  },
+  {
+    "id": "freckle-n_virgo2019virgofacepaint",
+    "nameAr": "رسمة وجه فيرغو النجمية",
+    "name": "Virgo Star Face Paint",
+    "category": "freckle",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=freckle-n_virgo2019virgofacepaint&type=clothing"
+  },
+  {
+    "id": "shirt-n_vintagethriftjanuaryskypass2023flowerbellsleeveshirtwhiteaccountbound",
+    "nameAr": "بلوزة أكمام جرس زهرية",
+    "name": "Flower Bell Sleeve White",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_vintagethriftjanuaryskypass2023flowerbellsleeveshirtwhiteaccountbound&type=clothing"
+  },
+  {
+    "id": "hair_front-n_juneteenth2022nikanabeadedboxbraids",
+    "nameAr": "ضفائر خرز أفريقية",
+    "name": "Beaded Box Braids",
+    "category": "hair",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hair_front-n_juneteenth2022nikanabeadedboxbraids&type=clothing"
+  },
+  {
+    "id": "hat-n_septskypass2021beret_1",
+    "nameAr": "بيريه فرنسي راقي",
+    "name": "Artist Beret",
+    "category": "hat",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hat-n_septskypass2021beret_1&type=clothing"
+  },
+  {
+    "id": "eye-vip_f_01",
+    "nameAr": "عيون ساحرة",
+    "name": "Charming Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-vip_f_01&type=clothing"
+  },
+  {
+    "id": "eyebrow-vip_n_02",
+    "nameAr": "حواجب رفيعة",
+    "name": "VIP Slim Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-vip_n_02&type=clothing"
+  },
+  {
+    "id": "mouth-n_19",
+    "nameAr": "ملامح بريئة",
+    "name": "Innocent Mouth",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-n_19&type=clothing"
+  },
+  {
+    "id": "nose-n_24",
+    "nameAr": "أنف لطيف",
+    "name": "Cute Nose",
+    "category": "nose",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=nose-n_24&type=clothing"
+  },
+  {
+    "id": "shirt-n_seasonpass2025set1mascwhiteshirt",
+    "nameAr": "قميص كلاسيكي أبيض",
+    "name": "Masc White Shirt",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_seasonpass2025set1mascwhiteshirt&type=clothing"
+  },
+  {
+    "id": "pants-f_sweatpants",
+    "nameAr": "بنطال رياضي مريح",
+    "name": "Cozy Sweatpants",
+    "category": "pants",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=pants-f_sweatpants&type=clothing"
+  },
+  {
+    "id": "hair_front-m_22",
+    "nameAr": "شعر شبابي عصري",
+    "name": "Modern Masc 22",
+    "category": "hair",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hair_front-m_22&type=clothing"
+  },
+  {
+    "id": "pants-n_swimwear2018tealtiebikinibottom",
+    "nameAr": "شورت بيكيني تركوازي",
+    "name": "Teal Bikini Bottom",
+    "category": "pants",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=pants-n_swimwear2018tealtiebikinibottom&type=clothing"
+  },
+  {
+    "id": "hair_front-n_juneteenth2024jbrionneafro",
+    "nameAr": "أفرو عصري جذاب",
+    "name": "Jbrionne Afro",
+    "category": "hair",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hair_front-n_juneteenth2024jbrionneafro&type=clothing"
+  },
+  {
+    "id": "mouth-f_17",
+    "nameAr": "شفاه وردية ممتلئة",
+    "name": "Full Pink Lips",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-f_17&type=clothing"
+  },
+  {
+    "id": "shirt-n_vintagethriftskypasspartthree2022layereddresspurple",
+    "nameAr": "فستان ليلكي بطبقات",
+    "name": "Layered Purple Dress",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_vintagethriftskypasspartthree2022layereddresspurple&type=clothing"
+  },
+  {
+    "id": "eye-vipnew_f_06",
+    "nameAr": "عيون مميزة كحيلة",
+    "name": "VIP Kohled Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-vipnew_f_06&type=clothing"
+  },
+  {
+    "id": "pants-n_swimwear2018yellowbikinibottom",
+    "nameAr": "شورت سباحة أصفر",
+    "name": "Yellow Swim Bottom",
+    "category": "pants",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=pants-n_swimwear2018yellowbikinibottom&type=clothing"
+  },
+  {
+    "id": "shoes-n_soccershop2018bluecleats",
+    "nameAr": "حذاء رياضي أزرق",
+    "name": "Blue Sport Cleats",
+    "category": "shoes",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shoes-n_soccershop2018bluecleats&type=clothing"
+  },
+  {
+    "id": "hat-n_septskypass2021piercedcap_1",
+    "nameAr": "كاب معدني عصري",
+    "name": "Pierced Metal Cap",
+    "category": "hat",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hat-n_septskypass2021piercedcap_1&type=clothing"
+  },
+  {
+    "id": "shoes-n_soccershop2018greencleats",
+    "nameAr": "حذاء رياضي أخضر",
+    "name": "Green Sport Cleats",
+    "category": "shoes",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shoes-n_soccershop2018greencleats&type=clothing"
+  },
+  {
+    "id": "shoes-n_soccershop2018blackcleats",
+    "nameAr": "حذاء رياضي أسود",
+    "name": "Black Sport Cleats",
+    "category": "shoes",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shoes-n_soccershop2018blackcleats&type=clothing"
+  },
+  {
+    "id": "hat-n_sheepsale2022sheepheadplain_3",
+    "nameAr": "قناع الخروف الكيوت",
+    "name": "Cute Sheep Head",
+    "category": "hat",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hat-n_sheepsale2022sheepheadplain_3&type=clothing"
+  },
+  {
+    "id": "eye-n_basic2018femalediamonddroopy",
+    "nameAr": "عيون ماسية براقة",
+    "name": "Diamond Droopy Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-n_basic2018femalediamonddroopy&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_sealsdailyrewards2018sealeyebrow",
+    "nameAr": "حواجب مميزة لطيفة",
+    "name": "Seal Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_sealsdailyrewards2018sealeyebrow&type=clothing"
+  },
+  {
+    "id": "mouth-f_16",
+    "nameAr": "ابتسامة شبابية",
+    "name": "Youthful Smile",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-f_16&type=clothing"
+  },
+  {
+    "id": "freckle-n_swampcoreskypass2022ogrechin",
+    "nameAr": "تظليل ذقن مميز",
+    "name": "Chin Contour",
+    "category": "freckle",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=freckle-n_swampcoreskypass2022ogrechin&type=clothing"
+  },
+  {
+    "id": "nose-n_ariesdailies19ramnose",
+    "nameAr": "أنف أريس الأنيق",
+    "name": "Aries Nose",
+    "category": "nose",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=nose-n_ariesdailies19ramnose&type=clothing"
+  },
+  {
+    "id": "shirt-n_vintagethriftjanuaryskypass2023flowerbellsleeveshirtwhite",
+    "nameAr": "قميص دانتيل أبيض",
+    "name": "White Bell Sleeve Shirt",
+    "category": "shirt",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shirt-n_vintagethriftjanuaryskypass2023flowerbellsleeveshirtwhite&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_24",
+    "nameAr": "حواجب منحنية",
+    "name": "Curved Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_24&type=clothing"
+  },
+  {
+    "id": "mouth-n_11",
+    "nameAr": "ابتسامة خفيفة",
+    "name": "Slight Smile",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-n_11&type=clothing"
+  },
+  {
+    "id": "mouth-n_06",
+    "nameAr": "فم متناسق",
+    "name": "Balanced Mouth",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-n_06&type=clothing"
+  },
+  {
+    "id": "nose-n_18",
+    "nameAr": "أنف بسيط",
+    "name": "Simple Nose",
+    "category": "nose",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=nose-n_18&type=clothing"
+  },
+  {
+    "id": "mouth-n_07",
+    "nameAr": "ابتسامة لطيفة",
+    "name": "Cute Mouth",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-n_07&type=clothing"
+  },
+  {
+    "id": "eye-n_basic2018femaleroundsquint",
+    "nameAr": "عيون مستديرة لطيفة",
+    "name": "Round Cute Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-n_basic2018femaleroundsquint&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_05",
+    "nameAr": "حواجب هادئة",
+    "name": "Calm Brows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_05&type=clothing"
+  },
+  {
+    "id": "mouth-n_02",
+    "nameAr": "فم كلاسيك",
+    "name": "Classic Mouth",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-n_02&type=clothing"
+  },
+  {
+    "id": "mouth-f_13",
+    "nameAr": "ابتسامة هادئة",
+    "name": "Peaceful Smile",
+    "category": "mouth",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=mouth-f_13&type=clothing"
+  },
+  {
+    "id": "pants-n_swimwear2018tealbikinibottom",
+    "nameAr": "بيكيني شاطئ تركواز",
+    "name": "Teal Swim Bottom",
+    "category": "pants",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=pants-n_swimwear2018tealbikinibottom&type=clothing"
+  },
+  {
+    "id": "shoes-n_soccershop2018redcleats",
+    "nameAr": "حذاء رياضي أحمر",
+    "name": "Red Sport Cleats",
+    "category": "shoes",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=shoes-n_soccershop2018redcleats&type=clothing"
+  },
+  {
+    "id": "hat-n_skunkdailyrewards2018_skunkbeanie_1",
+    "nameAr": "طاقية / غطاء رأس",
+    "name": "Hat",
+    "category": "hat",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=hat-n_skunkdailyrewards2018_skunkbeanie_1&type=clothing"
+  },
+  {
+    "id": "eye-n_basic2018malealmonddownturned",
+    "nameAr": "عيون جميلة",
+    "name": "Eyes",
+    "category": "eye",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eye-n_basic2018malealmonddownturned&type=clothing"
+  },
+  {
+    "id": "eyebrow-n_09",
+    "nameAr": "حواجب أنيقة",
+    "name": "Eyebrows",
+    "category": "eyebrow",
+    "rarity": "common",
+    "url": "https://high.rs/item?id=eyebrow-n_09&type=clothing"
+  },
+  {
+    "id": "hair_back-n_malenew05",
+    "nameAr": "شعر خلفي متناسق 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-n_malenew05&type=clothing"
+  },
+  {
+    "id": "hair_back-vipnew_f_06",
+    "nameAr": "شعر خلفي متناسق 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-vipnew_f_06&type=clothing"
+  },
+  {
+    "id": "hair_back-vipnew_f_03",
+    "nameAr": "شعر خلفي متناسق 💇",
+    "category": "شعر خلفي",
+    "url": "https://high.rs/item?id=hair_back-vipnew_f_03&type=clothing"
+  }
+]

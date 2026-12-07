@@ -1,0 +1,25 @@
+{
+  "down": {
+    "x": 12,
+    "y": 1.25,
+    "z": 12.01,
+    "facing": "FrontRight"
+  },
+  "up": {
+    "x": 10.14,
+    "y": 8,
+    "z": 18.09,
+    "facing": "BackRight"
+  },
+  "vip": {
+    "x": 9.82,
+    "y": 0,
+    "z": 27.79,
+    "facing": "BackLeft"
+  },
+  "jail": {
+    "x": 0,
+    "y": 0,
+    "z": 10
+  }
+}
