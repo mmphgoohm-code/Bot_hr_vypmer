@@ -19,7 +19,6 @@ import { LiveConsoleTab } from './components/LiveConsoleTab';
 import { EmotesGuideTab } from './components/EmotesGuideTab';
 import { OutfitsGuideTab } from './components/OutfitsGuideTab';
 import { CommandsGuideTab } from './components/CommandsGuideTab';
-import { AiGuideTab } from './components/AiGuideTab';
 import { BotDmsGuideTab } from './components/BotDmsGuideTab';
 import { DEFAULT_BOT_CONFIG, mergeWithDefaultConfig } from './constants/defaultConfig';
 import {
@@ -33,13 +32,17 @@ import {
   saveStoredBotConfig,
   removeStoredBot
 } from './utils/localStorageCache';
-import { LayoutDashboard, HeartHandshake, Radio, Code2, Sliders, Terminal, Plus, AlertCircle, Music, Sparkles, Bot as BotIcon, Loader2, Shirt, MessageSquareLock } from 'lucide-react';
+import { LayoutDashboard, HeartHandshake, Radio, Code2, Sliders, Terminal, Plus, AlertCircle, Music, Bot as BotIcon, Loader2, Shirt, MessageSquareLock, X } from 'lucide-react';
 
 export default function App() {
   // Load initial states directly from LocalStorage for instant rendering
   const [bots, setBots] = useState<Bot[]>(() => getStoredBots());
   const [selectedBotId, setSelectedBotId] = useState<string | null>(() => getStoredSelectedBotId());
-  const [activeTab, setActiveTab] = useState<string>(() => getStoredActiveTab('overview'));
+  const [activeTab, setActiveTab] = useState<string>(() => {
+    const saved = getStoredActiveTab('overview');
+    return saved === 'ai' ? 'overview' : saved;
+  });
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
   const [isHostingModalOpen, setIsHostingModalOpen] = useState<boolean>(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
@@ -291,38 +294,60 @@ export default function App() {
 
   // Bot Actions
   const handleStartBot = async (id: string) => {
+    setActionNotice(null);
     setBots(prev => prev.map(b => b.id === id ? { ...b, status: 'running', desiredStatus: 'running' } : b));
-    await fetch(`/api/bots/${id}/start`, { method: 'POST' });
+    const res = await fetch(`/api/bots/${id}/start`, { method: 'POST' });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      setActionNotice(errData?.error || 'تعذر تشغيل البوت في الخلفية.');
+    }
     fetchBots();
   };
 
   const handleStopBot = async (id: string) => {
+    setActionNotice(null);
     setBots(prev => prev.map(b => b.id === id ? { ...b, status: 'stopped', desiredStatus: 'stopped', lastError: null } : b));
     await fetch(`/api/bots/${id}/stop`, { method: 'POST' });
     fetchBots();
   };
 
   const handleRestartBot = async (id: string) => {
-    await fetch(`/api/bots/${id}/restart`, { method: 'POST' });
+    setActionNotice(null);
+    const res = await fetch(`/api/bots/${id}/restart`, { method: 'POST' });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      setActionNotice(errData?.error || 'تعذر إعادة تشغيل البوت في الخلفية.');
+    }
     fetchBots();
   };
 
   const handleStartAllBots = async () => {
+    setActionNotice(null);
     setBots(prev => prev.map(b => (b.apiToken && (b.roomId || b.ownedRoomId)) ? { ...b, status: 'running', desiredStatus: 'running' } : b));
     try {
-      await fetch('/api/bots/start-all', { method: 'POST' });
+      const res = await fetch('/api/bots/start-all', { method: 'POST' });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        setActionNotice(errData?.error || 'تعذر تشغيل جميع البوتات.');
+      }
       fetchBots();
     } catch (e) {}
   };
 
   const handleRestartAllBots = async () => {
+    setActionNotice(null);
     try {
-      await fetch('/api/bots/restart-all', { method: 'POST' });
+      const res = await fetch('/api/bots/restart-all', { method: 'POST' });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        setActionNotice(errData?.error || 'تعذر إعادة تشغيل البوتات.');
+      }
       fetchBots();
     } catch (e) {}
   };
 
   const handleStopAllBots = async () => {
+    setActionNotice(null);
     setBots(prev => prev.map(b => ({ ...b, status: 'stopped', desiredStatus: 'stopped', lastError: null })));
     try {
       await fetch('/api/bots/stop-all', { method: 'POST' });
@@ -460,7 +485,9 @@ export default function App() {
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        console.warn(`[Bot Action Error]: ${errData?.error || 'فشل إرسال الإجراء للبوت'}`);
+        const msg = errData?.error || 'فشل إرسال الإجراء للبوت';
+        setActionNotice(msg);
+        console.warn(`[Bot Action Error]: ${msg}`);
       }
     } catch (err) {
       console.warn('[Bot Action Network Exception]:', err);
@@ -470,7 +497,6 @@ export default function App() {
   const navTabs = [
     { id: 'overview', label: 'لوحة البوتات', icon: LayoutDashboard },
     { id: 'dms', label: 'دليل رد بوتات ب خاص 💬', icon: MessageSquareLock },
-    { id: 'ai', label: 'دليل الذكاء الاصطناعي 🤖', icon: Sparkles },
     { id: 'commands', label: 'دليل الأوامر 📜', icon: Terminal },
     { id: 'outfits', label: 'دليل الملابس 👗', icon: Shirt },
     { id: 'emotes', label: 'دليل الرقصات 💃', icon: Music },
@@ -527,6 +553,21 @@ export default function App() {
 
       {/* Main Content Viewport */}
       <main className="max-w-7xl mx-auto p-4 sm:p-6">
+        {actionNotice && (
+          <div className="mb-4 bg-amber-500/10 border border-amber-500/30 text-amber-200 px-4 py-3 rounded-xl flex items-start justify-between gap-3 text-xs leading-relaxed">
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <span>{actionNotice}</span>
+            </div>
+            <button
+              onClick={() => setActionNotice(null)}
+              className="text-amber-300/80 hover:text-white p-0.5 rounded transition-colors shrink-0"
+              aria-label="إغلاق التنبيه"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
         {/* OVERVIEW TAB */}
         {activeTab === 'overview' && (
           <BotsOverview
@@ -590,11 +631,6 @@ export default function App() {
             botId={selectedBot?.id}
             isBotRunning={selectedBot?.status === 'running'}
           />
-        )}
-
-        {/* AI GUIDE TAB (Always accessible & fast real-time chat with Gemini) */}
-        {activeTab === 'ai' && (
-          <AiGuideTab />
         )}
 
         {/* WELCOME & GOODBYE TAB */}

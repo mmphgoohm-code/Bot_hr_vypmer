@@ -35,8 +35,7 @@
 │   │   ├── OutfitManagerSection.tsx   # منسق الملابس والإكسسوارات
 │   │   ├── PeriodicBroadcastTab.tsx   # الرسائل الدورية التلقائية
 │   │   ├── WelcomeGoodbyeTab.tsx      # رسائل الترحيب والمغادرة
-│   │   ├── BotDmsGuideTab.tsx         # إدارة الرسائل الخاصة والذكاء الاصطناعي
-│   │   ├── AiGuideTab.tsx             # إعدادات المساعد الذكي
+│   │   ├── BotDmsGuideTab.tsx         # إدارة الرسائل الخاصة والردود الفورية
 │   │   ├── BotManagerModal.tsx        # نافذة إضافة/تعديل البوت
 │   │   ├── DeleteBotModal.tsx         # نافذة حذف البوت مع تأكيد الأمان
 │   │   └── Hosting247GuideModal.tsx   # دليل الاستضافة الدائمة 24/7

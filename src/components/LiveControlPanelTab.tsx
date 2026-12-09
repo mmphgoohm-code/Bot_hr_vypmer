@@ -1264,8 +1264,6 @@ export const LiveControlPanelTab: React.FC<LiveControlPanelTabProps> = ({
                 <span>دليل أوامر الشات المباشرة:</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[10px]">
-                <div>• <code className="text-purple-300 font-mono">AI</code>: تفعيل شخصية محمد (سيمو - 19 سنة، المغرب - مرح ويتغزل بالبنات بلباقة ويجذب الناس).</div>
-                <div>• <code className="text-rose-300 font-mono">NO AI</code>: إلغاء وإنهاء وضع محادثة الذكاء الاصطناعي.</div>
                 <div>• <code className="text-rose-400 font-mono">سكت البوت</code>: تعطيل وتسكيت البوت تماماً وإيقاف الاستجابة لأي أمر.</div>
                 <div>• <code className="text-emerald-400 font-mono">خدم البوت</code>: تشغيل واستئناف البوت وفك الصمت وتنفيذ الأوامر (حصري للمالك).</div>
                 <div>• <code className="text-rose-300 font-mono">سجن @اسم</code>: نقل اللاعب لأقصى السماء ومنع حركته/سحب الشاشة دائماً.</div>

@@ -65,7 +65,6 @@ export const DEFAULT_BOT_CONFIG: BotConfig = {
   autoReturnToHome: true,
   autoDanceOnJoin: false,
   zeroGravityEnabled: false,
-  aiChatEnabled: false,
   isSilenced: false,
   userAliases: {},
   multiBotCoexistence: {

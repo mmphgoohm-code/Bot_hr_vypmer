@@ -127,7 +127,6 @@ export interface BotConfig {
   autoReturnToHome?: boolean;
   autoDanceOnJoin?: boolean;
   zeroGravityEnabled?: boolean;
-  aiChatEnabled?: boolean;
   isSilenced?: boolean;
   danceZones?: Record<string, DanceZone>;
   userAliases?: Record<string, UserAlias>;

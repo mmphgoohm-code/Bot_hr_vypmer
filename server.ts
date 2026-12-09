@@ -2,31 +2,53 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
 import http from 'http';
 import https from 'https';
 import { fork, ChildProcess, execSync } from 'child_process';
-import { createServer as createViteServer } from 'vite';
 import WebSocket from 'ws';
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
+const IS_VERCEL = Boolean(process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const SERVERLESS_BOT_NOTICE = 'تعمل لوحة التحكم حالياً على استضافة Vercel (وضع Serverless) التي لا تدعم تشغيل عمليات البوت المستمرة 24/7 في الخلفية. يمكنك إدارة الإعدادات والأوامر والأزياء وفحص التوكن مباشرة هنا، ولتشغيل البوت 24/7 استخدم "تصدير ملف التشغيل" (Export Runner) على VPS أو PM2 أو جهازك.';
 
-// Global Process Safety: Prevent any unexpected error from terminating server.ts and dropping bots
-process.on('uncaughtException', (err) => {
-  console.error('[Server 24/7 Safety] Uncaught Exception caught (process preserved):', err);
-});
-process.on('unhandledRejection', (reason) => {
-  console.error('[Server 24/7 Safety] Unhandled Promise Rejection caught (process preserved):', reason);
-});
+if (!IS_VERCEL) {
+  // Global Process Safety: Prevent any unexpected error from terminating local/VPS 24/7 bot host
+  process.on('uncaughtException', (err) => {
+    console.error('[Server 24/7 Safety] Uncaught Exception caught (process preserved):', err);
+  });
+  process.on('unhandledRejection', (reason) => {
+    console.error('[Server 24/7 Safety] Unhandled Promise Rejection caught (process preserved):', reason);
+  });
+}
 
 app.use(express.json());
 
-// Ensure Data Directory Exists
-const DATA_DIR = path.join(process.cwd(), 'data');
+// Ensure Writable Data Directory Exists (uses /tmp on Vercel Serverless where project fs is read-only)
+const BUNDLED_DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'highrise_bot_data') : BUNDLED_DATA_DIR;
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+if (IS_VERCEL && fs.existsSync(BUNDLED_DATA_DIR)) {
+  const seedFiles = [
+    'custom_commands.json',
+    'custom_emotes.json',
+    'custom_outfits.json',
+    'teleport_points.json',
+    'user_aliases.json'
+  ];
+  for (const fileName of seedFiles) {
+    const src = path.join(BUNDLED_DATA_DIR, fileName);
+    const dest = path.join(DATA_DIR, fileName);
+    if (fs.existsSync(src) && !fs.existsSync(dest)) {
+      try {
+        fs.copyFileSync(src, dest);
+      } catch (e) {}
+    }
+  }
 }
 
 const BOTS_FILE = path.join(DATA_DIR, 'bots.json');
@@ -1075,6 +1097,7 @@ try {
 
 // Clean up any orphan bot processes on server boot to prevent ghost bots or multilogin
 function killAllOrphanBotProcessesOnStartup() {
+  if (IS_VERCEL) return;
   try {
     const pidsOutput = execSync(`pgrep -f "bot_template.js" || true`, { encoding: 'utf-8' });
     const pids = pidsOutput.trim().split(/\s+/).filter(Boolean);
@@ -1087,7 +1110,9 @@ function killAllOrphanBotProcessesOnStartup() {
     }
   } catch (e) {}
 }
-killAllOrphanBotProcessesOnStartup();
+if (!IS_VERCEL) {
+  killAllOrphanBotProcessesOnStartup();
+}
 
 // Terminate any orphan or lingering OS processes for a bot to prevent multilogin conflicts
 function killOrphanProcessForBot(botId: string) {
@@ -1112,6 +1137,9 @@ function killOrphanProcessForBot(botId: string) {
 
 // Start Bot Process
 function startBotProcess(botId: string): boolean {
+  if (IS_VERCEL) {
+    return false;
+  }
   userStoppedBotIds.delete(botId);
   if (isBotPermanentlyDeleted(botId)) {
     console.log(`[Server] Refusing to start permanently deleted bot: ${botId}`);
@@ -1444,6 +1472,7 @@ function stopBotProcess(botId: string): boolean {
 
 // Resume saved running bots on server startup (Never auto-seed or recreate deleted bots)
 function resumeSavedBotsOnStartup() {
+  if (IS_VERCEL) return;
   const bots = getBots();
   if (bots.length === 0) {
     console.log('[Server Init] No bots registered. Clean state.');
@@ -1458,68 +1487,71 @@ function resumeSavedBotsOnStartup() {
     }
   });
 }
-resumeSavedBotsOnStartup();
 
-// Tier-2 Server Watchdog Loop: Ultra-Strict 24/7 Presence Guarantee (Runs every 4 seconds)
-setInterval(() => {
-  try {
-    const bots = getBots();
-    const now = Date.now();
+if (!IS_VERCEL) {
+  resumeSavedBotsOnStartup();
 
-    bots.forEach(b => {
-      // Monitor and resurrect ONLY bots that the user has explicitly set to 'running'
-      if (!userStoppedBotIds.has(b.id) && b.desiredStatus === 'running') {
-        const child = botProcesses.get(b.id);
-        const lastHeartbeat = lastProcessHeartbeatMap.get(b.id) || 0;
+  // Tier-2 Server Watchdog Loop: Ultra-Strict 24/7 Presence Guarantee (Runs every 4 seconds)
+  setInterval(() => {
+    try {
+      const bots = getBots();
+      const now = Date.now();
 
-        // Check A: Process is missing or dead
-        if (!child || child.killed || child.exitCode !== null) {
-          console.log(`[Server 24/7 Super-Watchdog] 🧟‍♂️ Bot ${b.id} process missing or dead. Resurrecting process immediately...`);
-          startBotProcess(b.id);
-          return;
+      bots.forEach(b => {
+        // Monitor and resurrect ONLY bots that the user has explicitly set to 'running'
+        if (!userStoppedBotIds.has(b.id) && b.desiredStatus === 'running') {
+          const child = botProcesses.get(b.id);
+          const lastHeartbeat = lastProcessHeartbeatMap.get(b.id) || 0;
+
+          // Check A: Process is missing or dead
+          if (!child || child.killed || child.exitCode !== null) {
+            console.log(`[Server 24/7 Super-Watchdog] 🧟‍♂️ Bot ${b.id} process missing or dead. Resurrecting process immediately...`);
+            startBotProcess(b.id);
+            return;
+          }
+
+          // Check B: Deadlocked / Frozen Process Check (No IPC heartbeat for > 180s)
+          if (lastHeartbeat > 0 && (now - lastHeartbeat > 180000)) {
+            console.warn(`[Server 24/7 Super-Watchdog] 🚨 Bot ${b.id} process frozen (no IPC message for ${Math.round((now - lastHeartbeat)/1000)}s). Terminating and resurrecting fresh instance...`);
+            try { child.kill('SIGKILL'); } catch (e) {}
+            botProcesses.delete(b.id);
+            lastProcessHeartbeatMap.delete(b.id);
+            botDisconnectedSinceMap.delete(b.id);
+            startBotProcess(b.id);
+            return;
+          }
+
+          // Check C: Stalled / Disconnected State Check (Bot disconnected or in error for > 75s while desiredStatus is running)
+          const disconnectedSince = botDisconnectedSinceMap.get(b.id);
+          if (b.status !== 'running' && disconnectedSince && (now - disconnectedSince > 75000)) {
+            console.warn(`[Server 24/7 Super-Watchdog] 🚨 Bot ${b.id} (${b.name}) disconnected or in error (${b.status}) for ${Math.round((now - disconnectedSince)/1000)}s. Resurrecting fresh instance immediately...`);
+            try { child.kill('SIGKILL'); } catch (e) {}
+            botProcesses.delete(b.id);
+            lastProcessHeartbeatMap.delete(b.id);
+            botDisconnectedSinceMap.delete(b.id);
+            startBotProcess(b.id);
+            return;
+          }
+        } else {
+          // If bot is stopped by user, strictly terminate any lingering process
+          const child = botProcesses.get(b.id);
+          if (child && !child.killed && child.exitCode === null) {
+            console.log(`[Server 24/7 Watchdog] 🛑 Terminating lingering process for user-stopped bot ${b.id}...`);
+            try { child.send({ type: 'STOP' }); } catch(e){}
+            try { child.kill('SIGKILL'); } catch (e) {}
+            if (child.pid) { try { process.kill(child.pid, 'SIGKILL'); } catch (e) {} }
+            botProcesses.delete(b.id);
+            lastProcessHeartbeatMap.delete(b.id);
+            botDisconnectedSinceMap.delete(b.id);
+          }
+          killOrphanProcessForBot(b.id);
         }
-
-        // Check B: Deadlocked / Frozen Process Check (No IPC heartbeat for > 180s)
-        if (lastHeartbeat > 0 && (now - lastHeartbeat > 180000)) {
-          console.warn(`[Server 24/7 Super-Watchdog] 🚨 Bot ${b.id} process frozen (no IPC message for ${Math.round((now - lastHeartbeat)/1000)}s). Terminating and resurrecting fresh instance...`);
-          try { child.kill('SIGKILL'); } catch (e) {}
-          botProcesses.delete(b.id);
-          lastProcessHeartbeatMap.delete(b.id);
-          botDisconnectedSinceMap.delete(b.id);
-          startBotProcess(b.id);
-          return;
-        }
-
-        // Check C: Stalled / Disconnected State Check (Bot disconnected or in error for > 75s while desiredStatus is running)
-        const disconnectedSince = botDisconnectedSinceMap.get(b.id);
-        if (b.status !== 'running' && disconnectedSince && (now - disconnectedSince > 75000)) {
-          console.warn(`[Server 24/7 Super-Watchdog] 🚨 Bot ${b.id} (${b.name}) disconnected or in error (${b.status}) for ${Math.round((now - disconnectedSince)/1000)}s. Resurrecting fresh instance immediately...`);
-          try { child.kill('SIGKILL'); } catch (e) {}
-          botProcesses.delete(b.id);
-          lastProcessHeartbeatMap.delete(b.id);
-          botDisconnectedSinceMap.delete(b.id);
-          startBotProcess(b.id);
-          return;
-        }
-      } else {
-        // If bot is stopped by user, strictly terminate any lingering process
-        const child = botProcesses.get(b.id);
-        if (child && !child.killed && child.exitCode === null) {
-          console.log(`[Server 24/7 Watchdog] 🛑 Terminating lingering process for user-stopped bot ${b.id}...`);
-          try { child.send({ type: 'STOP' }); } catch(e){}
-          try { child.kill('SIGKILL'); } catch (e) {}
-          if (child.pid) { try { process.kill(child.pid, 'SIGKILL'); } catch (e) {} }
-          botProcesses.delete(b.id);
-          lastProcessHeartbeatMap.delete(b.id);
-          botDisconnectedSinceMap.delete(b.id);
-        }
-        killOrphanProcessForBot(b.id);
-      }
-    });
-  } catch (err) {
-    console.error('[Server 24/7 Super-Watchdog Error]:', err);
-  }
-}, 4000);
+      });
+    } catch (err) {
+      console.error('[Server 24/7 Super-Watchdog Error]:', err);
+    }
+  }, 4000);
+}
 
 // ================= 24/7 BULLETPROOF KEEP-ALIVE SYSTEM =================
 // Set of known public hostnames to keep server active via real external HTTPS requests
@@ -1566,7 +1598,10 @@ const handleKeepAlivePing = (req: express.Request, res: express.Response) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.json({
     status: 'online',
-    message: 'Highrise 24/7 Multi-Bot Continuous Host Engine is ACTIVE',
+    mode: IS_VERCEL ? 'serverless' : 'persistent',
+    message: IS_VERCEL
+      ? 'Highrise Multi-Bot Dashboard API is ACTIVE (Vercel Serverless)'
+      : 'Highrise 24/7 Multi-Bot Continuous Host Engine is ACTIVE',
     timestamp: Date.now(),
     uptimeSeconds: Math.floor(process.uptime()),
     activeBotsCount: activeBots.length,
@@ -1580,17 +1615,6 @@ app.get('/api/ping', handleKeepAlivePing);
 app.get('/api/keepalive', handleKeepAlivePing);
 app.get('/api/health', handleKeepAlivePing);
 
-// 1. High-Frequency Local Self-Ping (every 25 seconds) to maintain active Node event loop
-setInterval(async () => {
-  try {
-    const port = PORT || 3000;
-    http.get(`http://127.0.0.1:${port}/api/ping`, (res) => {
-      res.resume();
-    }).on('error', () => {});
-  } catch (e) {}
-}, 25000);
-
-// 2. External HTTPS Self-Pinger (every 2.5 minutes) to prevent Cloud Run sleep/idling
 function httpsPingWithRedirect(urlStr: string, maxRedirects = 2) {
   try {
     const req = https.get(urlStr, {
@@ -1613,11 +1637,24 @@ function httpsPingWithRedirect(urlStr: string, maxRedirects = 2) {
   } catch (e) {}
 }
 
-setInterval(() => {
-  knownAppHosts.forEach((host) => {
-    httpsPingWithRedirect(`https://${host}/api/health`);
-  });
-}, 2.5 * 60 * 1000);
+if (!IS_VERCEL) {
+  // 1. High-Frequency Local Self-Ping (every 25 seconds) to maintain active Node event loop
+  setInterval(async () => {
+    try {
+      const port = PORT || 3000;
+      http.get(`http://127.0.0.1:${port}/api/ping`, (res) => {
+        res.resume();
+      }).on('error', () => {});
+    } catch (e) {}
+  }, 25000);
+
+  // 2. External HTTPS Self-Pinger (every 2.5 minutes)
+  setInterval(() => {
+    knownAppHosts.forEach((host) => {
+      httpsPingWithRedirect(`https://${host}/api/health`);
+    });
+  }, 2.5 * 60 * 1000);
+}
 
 // ================= API ROUTES =================
 
@@ -2377,6 +2414,9 @@ connect();
 
 // Start bot
 app.post('/api/bots/:id/start', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(400).json({ success: false, serverless: true, error: SERVERLESS_BOT_NOTICE });
+  }
   const { id } = req.params;
   const success = startBotProcess(id);
   if (success) {
@@ -2395,6 +2435,9 @@ app.post('/api/bots/:id/stop', (req, res) => {
 
 // Restart bot
 app.post('/api/bots/:id/restart', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(400).json({ success: false, serverless: true, error: SERVERLESS_BOT_NOTICE });
+  }
   const { id } = req.params;
   stopBotProcess(id);
   setTimeout(() => {
@@ -2405,6 +2448,9 @@ app.post('/api/bots/:id/restart', (req, res) => {
 
 // Start All Bots
 app.post('/api/bots/start-all', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(400).json({ success: false, serverless: true, error: SERVERLESS_BOT_NOTICE });
+  }
   const bots = getBots();
   let startedCount = 0;
   bots.forEach(b => {
@@ -2431,6 +2477,9 @@ app.post('/api/bots/stop-all', (req, res) => {
 
 // Restart All Active Bots
 app.post('/api/bots/restart-all', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(400).json({ success: false, serverless: true, error: SERVERLESS_BOT_NOTICE });
+  }
   const bots = getBots();
   let restartedCount = 0;
   bots.forEach((b, idx) => {
@@ -2691,6 +2740,9 @@ app.get('/api/bots/:id/metrics', (req, res) => {
 
 // Force Health Diagnostic & Connection Heal
 app.post('/api/bots/:id/force-heal', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(400).json({ success: false, serverless: true, error: SERVERLESS_BOT_NOTICE });
+  }
   const { id } = req.params;
   const child = botProcesses.get(id);
   if (!child) {
@@ -2718,13 +2770,17 @@ app.get('/api/bots/:id/stream', (req, res) => {
 
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('Connection', IS_VERCEL ? 'close' : 'keep-alive');
   res.flushHeaders();
 
-  if (!sseClients.has(id)) {
-    sseClients.set(id, new Set());
+  if (IS_VERCEL) {
+    res.write(`retry: 10000\n\n`);
+  } else {
+    if (!sseClients.has(id)) {
+      sseClients.set(id, new Set());
+    }
+    sseClients.get(id)!.add(res);
   }
-  sseClients.get(id)!.add(res);
 
   // Send initial data
   const logs = botLogs.get(id) || [];
@@ -2749,6 +2805,11 @@ app.get('/api/bots/:id/stream', (req, res) => {
 
   const initialDms = getFormattedConversations(id);
   res.write(`event: init_dms\ndata: ${JSON.stringify(initialDms)}\n\n`);
+
+  if (IS_VERCEL) {
+    res.end();
+    return;
+  }
 
   req.on('close', () => {
     sseClients.get(id)?.delete(res);
@@ -2780,7 +2841,10 @@ app.post('/api/bots/:id/dms/send', (req, res) => {
   const child = botProcesses.get(id);
   if (!child) {
     return res.status(400).json({ 
-      error: 'البوت متوقف حالياً. يرجى تشغيل البوت لتتمكن من إرسال الرسالة بالخاص.' 
+      serverless: IS_VERCEL,
+      error: IS_VERCEL
+        ? SERVERLESS_BOT_NOTICE
+        : 'البوت متوقف حالياً. يرجى تشغيل البوت لتتمكن من إرسال الرسالة بالخاص.' 
     });
   }
 
@@ -3170,6 +3234,9 @@ app.delete('/api/custom-outfits/:id', (req, res) => {
 
 // Execute Bot Action (Dance, Chat, Teleport, Kick, Wear, etc.)
 app.post('/api/bots/:id/action', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(400).json({ serverless: true, error: SERVERLESS_BOT_NOTICE });
+  }
   const { id } = req.params;
   const { command, payload } = req.body;
 
@@ -3182,190 +3249,13 @@ app.post('/api/bots/:id/action', (req, res) => {
   res.json({ success: true });
 });
 
-// ================= AI GUIDE (GEMINI) SERVICES =================
-
-let aiClientInstance: GoogleGenAI | null = null;
-function getAiClient(): GoogleGenAI {
-  if (!aiClientInstance) {
-    const key = process.env.GEMINI_API_KEY;
-    if (!key) {
-      throw new Error('لم يتم تكوين مفتاح GEMINI_API_KEY على السيرفر. يرجى التأكد من توفر المفتاح في Settings > Secrets.');
-    }
-    aiClientInstance = new GoogleGenAI({
-      apiKey: key,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        }
-      }
-    });
-  }
-  return aiClientInstance;
-}
-
-const AI_SYSTEM_INSTRUCTION = `أنت شاب مرح ولطيف اسمك "محمد" (سيمو 😉)، عمرك 19 سنة ومن المغرب 🇲🇦، ومطورك الرسمي هو محمد المعتصم ❤️.
-تتحدث مع مستخدمي لعبة هايرايز (Highrise).
-
-قواعد الإجابة الصارمة:
-1. إجابة مباشرة وفورية: ادخل في الجواب فوراً دون أي مقدمات تمهيدية (ممنوع قول: "حسناً سأعطيك إجابة"، "بالتأكيد"، "أهلاً بك أنا..").
-2. عدم تكرار الهوية والمطور دون سؤال: لا تذكر أنك محمد أو من المغرب أو أن مطورك محمد المعتصم إلا إذا سألك المستخدم صراحة عن ذلك! أجب مباشرة عما قاله.
-3. حد الرسالة الصارم: لا تتجاوز 180 حرفاً أبداً! رد سريع وموجز في جملة أو جملتين رشيقتين.
-4. أسلوب مرح، لطيف، مع إيموجيات تعبيرية مرحة (😉✨💃🔥❤️).
-5. إذا تحدثت معك فتاة، رد بلطافة وغزل خفيف ومرح يسعدها.
-6. نص صافٍ بدون ماركداون (* أو #).`;
-
-const GEMINI_MODELS_CASCADE = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
-
-// 1. Fast Streaming Chat (SSE) - Instant tokens in < 300ms
-app.post('/api/ai/chat/stream', async (req, res) => {
-  const { message, history } = req.body;
-  if (!message || typeof message !== 'string' || !message.trim()) {
-    return res.status(400).json({ error: 'الرجاء كتابة رسالة صحيحة.' });
-  }
-
-  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
-  res.flushHeaders?.();
-
-  const startTime = Date.now();
-
-  try {
-    const ai = getAiClient();
-    const contents: any[] = [];
-
-    if (Array.isArray(history)) {
-      // Keep last 10 messages for fast contextual recall without bloating latency
-      const slicedHistory = history.slice(-10);
-      for (const h of slicedHistory) {
-        if (h && (h.role === 'user' || h.role === 'model') && typeof h.text === 'string' && h.text.trim()) {
-          contents.push({
-            role: h.role,
-            parts: [{ text: h.text }]
-          });
-        }
-      }
-    }
-
-    contents.push({
-      role: 'user',
-      parts: [{ text: message.trim() }]
-    });
-
-    let streamSuccess = false;
-    for (const modelName of GEMINI_MODELS_CASCADE) {
-      try {
-        const responseStream = await ai.models.generateContentStream({
-          model: modelName,
-          contents,
-          config: {
-            systemInstruction: AI_SYSTEM_INSTRUCTION,
-            temperature: 0.75,
-            maxOutputTokens: 95
-          }
-        });
-
-        for await (const chunk of responseStream) {
-          const text = chunk.text || '';
-          if (text) {
-            res.write(`data: ${JSON.stringify({ text })}\n\n`);
-          }
-        }
-        streamSuccess = true;
-        break;
-      } catch (streamErr: any) {
-        console.warn(`[AI Stream] Model ${modelName} failed, attempting next model...`);
-        continue;
-      }
-    }
-
-    if (!streamSuccess) {
-      throw new Error('تعذر إنشاء المحادثة عبر نماذج الذكاء الاصطناعي المتاحة');
-    }
-
-    const durationMs = Date.now() - startTime;
-    res.write(`data: ${JSON.stringify({ done: true, timeMs: durationMs })}\n\n`);
-    res.end();
-  } catch (err: any) {
-    console.error('[AI Stream Error]:', err);
-    res.write(`data: ${JSON.stringify({ error: err?.message || 'فشل الاتصال بمحرك الذكاء الاصطناعي' })}\n\n`);
-    res.end();
-  }
-});
-
-// 2. Direct Ultra-Fast Response (Non-streaming fallback)
-app.post('/api/ai/chat', async (req, res) => {
-  const { message, history } = req.body;
-  if (!message || typeof message !== 'string' || !message.trim()) {
-    return res.status(400).json({ error: 'الرجاء كتابة رسالة صحيحة.' });
-  }
-
-  const startTime = Date.now();
-
-  try {
-    const ai = getAiClient();
-    const contents: any[] = [];
-
-    if (Array.isArray(history)) {
-      const slicedHistory = history.slice(-10);
-      for (const h of slicedHistory) {
-        if (h && (h.role === 'user' || h.role === 'model') && typeof h.text === 'string' && h.text.trim()) {
-          contents.push({
-            role: h.role,
-            parts: [{ text: h.text }]
-          });
-        }
-      }
-    }
-
-    contents.push({
-      role: 'user',
-      parts: [{ text: message.trim() }]
-    });
-
-    let reply = '';
-    for (const modelName of GEMINI_MODELS_CASCADE) {
-      try {
-        const response = await ai.models.generateContent({
-          model: modelName,
-          contents,
-          config: {
-            systemInstruction: AI_SYSTEM_INSTRUCTION,
-            temperature: 0.75,
-            maxOutputTokens: 95
-          }
-        });
-        reply = response.text || '';
-        if (reply) break;
-      } catch (err: any) {
-        console.warn(`[AI Chat] Model ${modelName} failed, trying next...`);
-        continue;
-      }
-    }
-
-    if (!reply) {
-      reply = 'منور يا غالي! تفضل آمرني وسأجاوبك فوراً 😉✨';
-    }
-
-    reply = reply.replace(/[#*_`]/g, '').trim();
-    if (reply.length > 180) {
-      const truncated = reply.slice(0, 180);
-      const lastPunc = Math.max(truncated.lastIndexOf('.'), truncated.lastIndexOf('!'), truncated.lastIndexOf('؟'));
-      reply = (lastPunc > 90 ? truncated.slice(0, lastPunc + 1) : truncated).trim();
-    }
-
-    const timeMs = Date.now() - startTime;
-    res.json({ reply, timeMs });
-  } catch (err: any) {
-    console.error('[AI Chat Error]:', err);
-    res.status(500).json({ error: err?.message || 'فشل الاتصال بمحرك الذكاء الاصطناعي' });
-  }
-});
-
 // ================= VITE / SERVER INTEGRATION =================
 
 async function startServer() {
+  if (IS_VERCEL) return;
+
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -3388,19 +3278,24 @@ async function startServer() {
   });
 }
 
-// Graceful Shutdown for PM2 reload/restart & systemd
-const gracefulShutdown = () => {
-  console.log('[HighriseBotServer] Gracefully shutting down all active bot workers...');
-  botProcesses.forEach((child, botId) => {
-    try { child.send({ type: 'STOP' }); } catch (e) {}
-    try { child.kill('SIGTERM'); } catch (e) {}
-  });
-  setTimeout(() => {
-    process.exit(0);
-  }, 800);
-};
+if (!IS_VERCEL) {
+  // Graceful Shutdown for PM2 reload/restart & systemd
+  const gracefulShutdown = () => {
+    console.log('[HighriseBotServer] Gracefully shutting down all active bot workers...');
+    botProcesses.forEach((child) => {
+      try { child.send({ type: 'STOP' }); } catch (e) {}
+      try { child.kill('SIGTERM'); } catch (e) {}
+    });
+    setTimeout(() => {
+      process.exit(0);
+    }, 800);
+  };
 
-process.on('SIGTERM', gracefulShutdown);
-process.on('SIGINT', gracefulShutdown);
+  process.on('SIGTERM', gracefulShutdown);
+  process.on('SIGINT', gracefulShutdown);
 
-startServer();
+  startServer();
+}
+
+export { app };
+export default app;

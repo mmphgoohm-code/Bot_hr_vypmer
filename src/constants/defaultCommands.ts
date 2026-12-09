@@ -2,28 +2,6 @@ import { BotCommandDefinition } from '../types';
 
 export const DEFAULT_BOT_COMMANDS: BotCommandDefinition[] = [
   {
-    id: 'cmd_ai_mode_on',
-    nameAr: 'تفعيل وضع الذكاء الاصطناعي (شخصية محمد 🇲🇦)',
-    category: 'social',
-    description: 'تفعيل وضع المحادثة الذكية والمرحة مع محمد (19 سنة، المغرب - مطوره الرسمي: محمد المعتصم)، شخصية مضحكة وجذابة تتغزل بلباقة بالبنات وتجذب الناس للروم',
-    triggers: ['AI', 'ai', 'ذكاء', 'تفعيل ai', 'وضع الذكاء', 'محمد', 'يا محمد', 'سيمو'],
-    responseTemplate: '🔥 مرحباً بالجميع! أنا محمد (سيمو 😉)، عمري 19 سنة ومن المغرب 🇲🇦 ومطوري الرسمي هو محمد المعتصم ❤️. تم تفعيل وضع الذكاء الاصطناعي.. منورين يا أحلى ناس وبالذات البنات القمرات! (للإلغاء اكتب: NO AI)',
-    requiredRoleLevel: 1,
-    enabled: true,
-    actionType: 'ai_chat_on'
-  },
-  {
-    id: 'cmd_ai_mode_off',
-    nameAr: 'إلغاء دردشة الذكاء الاصطناعي (NO AI)',
-    category: 'social',
-    description: 'إلغاء وإيقاف وضع دردشة الذكاء الاصطناعي وعودة البوت لوضعه العادي',
-    triggers: ['NO AI', 'no ai', 'noai', 'الغاء ai', 'إلغاء ai'],
-    responseTemplate: '🛑 تم إيقاف وضع دردشة الذكاء الاصطناعي في الغرفة.',
-    requiredRoleLevel: 1,
-    enabled: true,
-    actionType: 'ai_chat_off'
-  },
-  {
     id: 'cmd_silence_bot',
     nameAr: 'إسكات البوت بالكامل (سكت البوت)',
     category: 'moderation',

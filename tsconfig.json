@@ -22,5 +22,11 @@
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
-  }
+  },
+  "exclude": [
+    "backups",
+    "dist",
+    "node_modules",
+    "python_bot"
+  ]
 }

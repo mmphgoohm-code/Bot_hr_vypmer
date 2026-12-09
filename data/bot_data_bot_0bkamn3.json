@@ -105,6 +105,12 @@
     "z": 9.17,
     "facing": "FrontRight"
   },
+  "bot_position": {
+    "x": 3.39,
+    "y": 0,
+    "z": 9.17,
+    "facing": "FrontRight"
+  },
   "autoReturnToHome": true,
   "zeroGravityEnabled": true,
   "currentEmote": 0,
@@ -3237,7 +3243,6 @@
     "z": 9.17,
     "facing": "FrontRight"
   },
-  "aiChatEnabled": true,
   "customOutfits": [
     {
       "id": "custom_1789074974049_50",
@@ -3482,11 +3487,5 @@
     }
   ],
   "protectedUsers": [],
-  "jailedUsers": {},
-  "bot_position": {
-    "x": 3.39,
-    "y": 0,
-    "z": 9.17,
-    "facing": "FrontRight"
-  }
+  "jailedUsers": {}
 }

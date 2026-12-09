@@ -7,7 +7,6 @@ import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import WebSocket from 'ws';
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { DEFAULT_CUSTOM_EMOTES } from './constants/defaultEmotes.ts';
 import { isPaidHighriseEmote } from './constants/emotes.ts';
 
@@ -2335,32 +2334,10 @@ async function handleFlyingReactionCommand(cmdKey, rawArgs, sender, senderUserId
 }
 
 // ============================================================================
+// 🔒 BOT SILENCE & CONTROL DM HANDLER
 // ============================================================================
-// 🤖 GEMINI AI CHAT ENGINE (المحادثة التفاعلية الحقيقية الفورية بالذكاء الاصطناعي)
-// ============================================================================
-const activeAiUsers = new Map(); // username.toLowerCase() -> { history: [], lastActive: number, isGenerating: boolean, queue: [] }
-let geminiAiClient = null;
-let isRoomAiChatEnabled = Boolean(botConfig?.aiChatEnabled);
 let isBotSilenced = Boolean(botConfig?.isSilenced);
-
-function getGeminiClient() {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!geminiAiClient && apiKey && apiKey.trim().length > 0) {
-    try {
-      geminiAiClient = new GoogleGenAI({
-        apiKey: apiKey.trim(),
-        httpOptions: {
-          headers: {
-            'User-Agent': 'aistudio-build'
-          }
-        }
-      });
-    } catch (e) {
-      console.error('[Gemini AI] Initialization error:', e);
-    }
-  }
-  return geminiAiClient;
-}
+const respondedDmMessageKeys = new Set();
 
 function splitTextIntoChunks(text, maxChunkLen = 210) {
   const clean = String(text || '').replace(/\r?\n+/g, ' ').replace(/[#*_`]/g, '').replace(/\s+/g, ' ').trim();
@@ -2403,389 +2380,12 @@ function splitTextIntoChunks(text, maxChunkLen = 210) {
   return chunks;
 }
 
-function sendFullAiChatMessage(username, fullReply) {
-  const chunks = splitTextIntoChunks(fullReply, 210);
-  if (chunks.length === 0) return;
-
-  chunks.forEach((chunk, index) => {
-    if (index === 0) {
-      sendChatMessage(`🤖 @${username}: ${chunk}`, '#9B59B6');
-    } else {
-      setTimeout(() => {
-        sendChatMessage(`🤖 @${username}: ${chunk}`, '#9B59B6');
-      }, index * 450);
-    }
-  });
-}
-
-const GEMINI_MODELS_CASCADE = [
-  'gemini-3.1-flash-lite',
-  'gemini-flash-latest',
-  'gemini-3.8-flash'
-];
-
-async function callGeminiWithCascade(client, requestConfig, timeoutMs = 15000) {
-  let lastError = null;
-  for (const modelName of GEMINI_MODELS_CASCADE) {
-    let timer = null;
-    try {
-      const timeoutPromise = new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error(`AI generation timeout (${timeoutMs}ms)`)), timeoutMs);
-      });
-      const generatePromise = client.models.generateContent({
-        ...requestConfig,
-        model: modelName
-      });
-      const response = await Promise.race([generatePromise, timeoutPromise]);
-      if (timer) clearTimeout(timer);
-      const rawText = response?.text || response?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const reply = String(rawText || '').trim();
-      if (reply) {
-        return { text: reply, model: modelName };
-      }
-    } catch (err) {
-      if (timer) clearTimeout(timer);
-      lastError = err;
-      const snippet = (err?.message || String(err)).slice(0, 100);
-      console.warn(`[Gemini Engine] Model ${modelName} returned error (${snippet}), trying next model in cascade...`);
-      continue;
-    }
-  }
-  throw lastError || new Error('فشلت جميع نماذج الذكاء الاصطناعي');
-}
-
-// Cleanup inactive AI sessions older than 20 minutes
-setInterval(() => {
-  const now = Date.now();
-  for (const [user, data] of activeAiUsers.entries()) {
-    if (now - data.lastActive > 20 * 60 * 1000) {
-      activeAiUsers.delete(user);
-    }
-  }
-}, 60 * 1000);
-
-// ============================================================================
-// 🧠 BOT COMMANDS KNOWLEDGE BASE (كتالوج وفهم جميع أوامر البوت الحالية والمستقبلية)
-// ============================================================================
-function getBotCommandsKnowledgeBase() {
-  const customList = (typeof getGlobalCustomCommands === 'function') ? getGlobalCustomCommands() : [];
-  const configCustom = botConfig?.customCommands || [];
-  const customEmotes = (typeof getGlobalCustomEmotes === 'function') ? getGlobalCustomEmotes() : [];
-  const outfits = botConfig?.outfits || [];
-
-  let customCommandsDesc = '';
-  const allCustom = [...customList, ...configCustom];
-  if (allCustom.length > 0) {
-    const seenTriggers = new Set();
-    const uniqueCustom = [];
-    for (const c of allCustom) {
-      if (!c) continue;
-      const trig = c.command || (Array.isArray(c.triggers) ? c.triggers[0] : c.trigger) || c.name || '';
-      if (trig && !seenTriggers.has(trig.toLowerCase())) {
-        seenTriggers.add(trig.toLowerCase());
-        uniqueCustom.push(c);
-      }
-    }
-    if (uniqueCustom.length > 0) {
-      customCommandsDesc = '\n\nأوامر وردود مخصصة إضافية مبرمجة في البوت:\n' + uniqueCustom.slice(0, 50).map(c => {
-        const mainCmd = c.command || (Array.isArray(c.triggers) ? c.triggers[0] : c.trigger) || c.name || '';
-        const aliases = [
-          ...(Array.isArray(c.triggers) ? c.triggers.slice(1) : []),
-          ...(Array.isArray(c.aliases) ? c.aliases : [])
-        ].filter(Boolean);
-        const aliasesStr = aliases.length > 0 ? ` (أو: ${aliases.slice(0, 3).join(' / ')})` : '';
-        const desc = c.description || c.nameAr || c.title || c.responseTemplate || 'أمر مخصص';
-        return `- أمر: "${mainCmd}"${aliasesStr} -> الوظيفة: ${desc}`;
-      }).join('\n');
-    }
-  }
-
-  let customEmotesDesc = '';
-  if (customEmotes.length > 0) {
-    const emoteListSummary = customEmotes.slice(0, 45).map(e => {
-      const shortcut = e.triggerWord ? ` (اختصار: "${e.triggerWord}")` : '';
-      return `#${e.id}: ${e.nameAr || e.nameEn || e.emoteStringId}${shortcut}`;
-    }).join(' | ');
-    customEmotesDesc = `\n\nرقصات واختصارات مسجلة بالبوت:\n${emoteListSummary}\n(لتشغيل أي رقصة يكتب اللاعب رقمها أو كلمتها، ولإيقاف الرقص يكتب 0)`;
-  }
-
-  let outfitsDesc = '';
-  if (outfits.length > 0) {
-    outfitsDesc = '\n\nأطقم وسكنات البوت المحفوظة:\n' + outfits.map((o, idx) => {
-      return `- طقم ${idx + 1}: "${o.name || ('طقم ' + (idx + 1))}" (أمر ارتدائه: طقم ${idx + 1})`;
-    }).join('\n');
-  }
-
-  return `
-قائمة وكتالوج أوامر بوت Highrise الشاملة والمبرمجة:
-
-1. أوامر الرقص والحركيات (Dances & Emotes):
-- أمر إيقاف الرقص فوراً: "0" (صفر) أو "توقف" أو "وقف" أو "stop" أو "رقص 0" أو "loop 0" (يقوم فوراً وبشكل قاطع بإيقاف أي رقصة عادية أو رقصة مستمرة لوب).
-- تشغيل رقصة برقمها: كتابة رقم الرقصة مباشرة في الشات من 1 إلى 280 (مثال: 1 لرقصة الزومبي، 2 للاسترخاء، 88 للأرنب، 118 لمشية القمر، 280 للاستدعاء).
-- تكرار الرقصة بلا توقف (Loop): "loop [رقم]" أو "لوب [رقم]" أو "تكرار [رقم]" (مثال: loop 4) - ولإيقافها يكتب اللاعب دائماً: 0 أو توقف.
-- قائمة الرقصات: "رقصات" أو "dances" أو "قائمة الرقصات" (يعرض جميع الرقصات المتاحة وأرقامها).
-- رقص عشوائي / رقصني: "رقصني" أو "ارقص معي" (يختار رقصة عشوائية للاعب).
-- رقص الجميع: "رقص الجميع" أو "ارقصوا" أو "الكل يرقص" أو "dance all" أو "party" (يجعل جميع المتواجدين في الغرفة يرقصون معاً).
-- ترقيص لاعب محدد: "رقص @اسم_اللاعب [رقم]" (يرقص اللاعب المحدد بالرقم المختار).
-- اختصارات سريعة للحركات:
-  • "عناق" أو "ضم" أو "hug" -> رقصة العناق رقم 79.
-  • "قبلة" أو "بوسة" أو "kiss" -> رقصة القبلة رقم 7.
-  • "جلوس" أو "اقعد" أو "sit" -> رقصة الجلوس رقم 18.
-  • "انبطاح" أو "انبطح" أو "lay" -> رقصة الاستلقاء رقم 45.
-  • "تشجيع" أو "شجع" أو "cheer" -> رقصة التشجيع رقم 25.
-  • "ضحك" أو "هههه" أو "laugh" أو "giggle" -> رقصة الضحك رقم 78.
-- تعيين رقصة جديدة برقمها: "تعيين رقصة [رقم] [رابط أو معرف الرقصة]" (لحفظ الرقصة لجميع البوتات).
-- تعيين اختصار سريع لرقصة: "تعيين اختصار رقصة [كلمة] [رابط أو معرف]" (لتشغيل الرقصة عند كتابة الكلمة).
-- ترقيص تلقائي عند الدخول: "ترقيص_تلقائي" أو "autodance" (لتفعيل أو تعطيل ترقيص الزائرين عند دخول الغرفة).
-
-2. مناطق ونقاط الرقص التلقائية (Dance Zones):
-- "تعيين منطقة رقص [رقم]": ينشئ نقطة رقص أوتوماتيكية دائرية عند موقع اللاعب الحالي؛ أي شخص يقف في هذه النقطة يرقص تلقائياً حلقة لا نهائية من رقصات غير مكررة، ويتوقف فور خروجه أو حذف النقطة.
-- "الغاء منطقة رقص [رقم]": لحذف نقطة رقص محددة وتوقيف اللاعبين بداخلها.
-- "حذف كل مناطق الرقص": مسح جميع نقاط الرقص من الغرفة بالكامل وإيقاف الرقص.
-- "مناطق الرقص": عرض قائمة بجميع نقاط الرقص النشطة وإحداثياتها.
-
-3. الانتقال والنقاط وإلغاء الجاذبية (Teleport & Gravity):
-- "تحت" أو "down": انتقال فوري لنقطة تحت.
-- "فوق" أو "up": انتقال فوري لنقطة فوق 1.
-- "فوق 2" أو "up 2": انتقال فوري لنقطة فوق 2.
-- "vip": انتقال فوري لصالة كبار الشخصيات VIP (للأعضاء والمشرفين والمالك).
-- "تعيين نقطة [تحت / فوق / فوق 2 / vip]": حفظ مكان اللاعب الحالي كنقطة انتقال معينة.
-- "الغاء تعيين نقطة [تحت / فوق / فوق 2 / vip]": حذف نقطة انتقال.
-- "سحب @اسم_اللاعب" أو "هات @اسم_اللاعب" أو "pull": سحب اللاعب فوراً لموقعك (للـ VIP والمشرفين).
-- "انقل @اسم_اللاعب [تحت / فوق / vip / سجن]": نقل لاعب معين لتلك النقطة.
-- "on" أو "تفعيل الجاذبية" أو "ازالة الجاذبية": تفعيل وضع انعدام الجاذبية والانتقال الفوري عند الضغط على أي علو أو نزول بين الطوابق، مع إتاحة المشي الطبيعي داخل نفس الطابق (للمشرفين والمالك).
-- "off" أو "تعطيل الجاذبية" أو "الغاء الجاذبية": إلغاء الانتقال الفوري بالكامل والعودة للجاذبية والمشي الطبيعي في كل الغرفة.
-
-4. موقع البوت وملازمته:
-- "تعال" أو "الحقني" أو "come" أو "follow": جعل البوت يمشي ويتبع اللاعب لمكانه.
-- "ارجع" أو "مكانك" أو "home": عودة البوت لمقره وموقعه الأساسي المحفوظ.
-- "احفظ" أو "احفظ مكانك" أو "تثبيت البوت": حفظ وتثبيت مكان البوت الحالي كمقر دائم.
-
-5. الذهب والمحفظة (Gold & Wallet):
-- "go gold": إهداء 1 قولد ذهبي حقيقي لجميع المتواجدين في الغرفة بالتساوي من رصيد البوت (للمالك).
-- "go gold @اسم_اللاعب": إهداء 1 قولد للاعب محدد من رصيد البوت.
-- "go gold 0": تفعيل نظام التوزيع الدوري (1 قولد لشخص كل 5 دقائق بدون تكرار حتى ينتهي الجميع).
-- "no gold 0": إيقاف نظام توزيع الذهب الدوري.
-- "محفظة" أو "ذهب" أو "فلوس" أو "رصيد" أو "wallet": فحص رصيد البوت ومحفظته من الذهب.
-
-6. السكنات والأزياء (Outfits & Clothing):
-- "طقم [رقم]" أو "لبس طقم [رقم]": ارتداء طقم أو سكن معين من أطقم البوت المحفوظة (مثال: طقم 1، طقم 2، طقم 4).
-- "احفظ طقم [اسم/رقم]": حفظ المظهر والملابس الحالية للبوت كسكن جديد برقم أو اسم.
-- "اطقم" أو "ازياء" أو "دليل الاطقم" أو "سكنات": عرض دليل السكنات والأطقم المحفوظة للبوت.
-- "البس :[رابط القطعة]": إلباس البوت قطعة محددة برابطها أو معرّفها من Highrise.
-- "خلع [اسم/رقم القطعة أو الكل]": خلع قطعة معينة من ملابس البوت.
-- "تنعش" أو "refresh" أو "heal": إعادة تنشيط وتحديث ألوان وطقم البوت.
-
-7. الإشراف والإدارة والحماية (Moderation):
-- "طرد @اسم_اللاعب" أو "kick": طرد لاعب من الغرفة (أو "طرد نفسي" / "طردي").
-- "حظر @اسم_اللاعب" أو "ban": حظر لاعب لمدة 5 دقائق من الغرفة.
-- "كتم @اسم_اللاعب [المدة بالثواني]" أو "اسكت @اسم_اللاعب" أو "mute": كتم لاعب من التحدث في الشات.
-- "فك كتم @اسم_اللاعب" أو "تكلم @اسم_اللاعب" أو "unmute": إلغاء كتم اللاعب.
-- "سجن @اسم_اللاعب" أو "jail": سجن اللاعب في سجن السماء ومنعه من الحركة وسحب الشاشة.
-- "تحرير @اسم_اللاعب" أو "فك سجن @اسم_اللاعب" أو "unjail" أو "free": إطلاق سراح اللاعب المسجون وإعادته لموقعه.
-- "تعيين نقطة سجن": تحديد موقع سجن السماء في الغرفة.
-- "مشرف @اسم_اللاعب": ترقية لاعب إلى رتبة مشرف الغرفة.
-- "الغاء مشرف @اسم_اللاعب": تنزيل المشرف وسحب الرتبة.
-- "vip @اسم_اللاعب": منح رتبة وأهلية VIP للاعب العادي للصعود لنقطة VIP.
-- "no vip @اسم_اللاعب" أو "الغاء vip @اسم_اللاعب": إلغاء أهلية ورتبة VIP فوراً عن اللاعب ومنعه من الصعود لنقطة VIP.
-- "تحديث المشرفين" أو "sync roles": مزامنة رتب الغرفة والمشرفين من سيرفر Highrise.
-- "كف @اسم_اللاعب" أو "slap": صفع لاعب بكف مرح.
-
-8. تفاعلات البوت التلقائية بالحركات (Auto Emotes):
-- عند كتابة علامة استفهام "؟" أو "?" في أي جملة، يقوم البوت بترقيص المستخدم تلقائياً رقصة التفكير (emote-think) لمرة واحدة.
-- عند كتابة أي كلمة ترحيب أو شكر ("ولكم" / "تو" / "ty" / "welcome" / "wlc")، يقوم البوت بترقيص المستخدم تلقائياً رقصة التحية (emote-hello) لمرة واحدة بدون تكرار.
-
-9. معلومات عامة واستعلامات والذكاء الاصطناعي:
-- "اوامر" أو "دليل الاوامر" أو "commands" أو "help": عرض دليل أوامر البوت.
-- "احصائيات" أو "حالة" أو "stats": إحصائيات البوت والبينغ ووقت التشغيل وعدد الأوامر.
-- "اللاعبين" أو "players": قائمة المتواجدين حالياً في الغرفة.
-- "رتبتي" أو "من انا" أو "myrole": معرفة رتبتك وصلاحياتك الحالية.
-- "الرتب" أو "roles": معرفة المالك الروحي (@XZRZo_oBANX)، مالك الغرفة، والمشرفين.
-- "AI" أو "ذكاء": تفعيل وضع الذكاء الاصطناعي في شات الغرفة أو السؤال المباشر: "AI [سؤالك]".
-- "NO AI" أو "الغاء AI": إيقاف وضع الذكاء الاصطناعي في شات الغرفة.
-
-9. التواصل مع المطور أو الإدارة:
-- مطور ومبرمج البوت الرسمي هو: محمد المعتصم (مع الملاك الروحيين @XZRZo_oBANX و @M.h_a.me.d_O_O) ❤️🇲🇦
-- إذا طلب المستخدم مساعدة من مطور، أو أدمن/مشرف، أو واجه عطلاً/مشكلة، أو سأل عن شيء غير معروف، اذكر له أن المطور الرسمي هو محمد المعتصم.
-${customCommandsDesc}
-${customEmotesDesc}
-${outfitsDesc}
-`;
-}
-
-async function handleAiChatResponse(username, promptText, senderUserId) {
-  const userKey = username.toLowerCase();
-  let session = activeAiUsers.get(userKey);
-  if (!session) {
-    session = {
-      history: [],
-      lastActive: Date.now(),
-      isGenerating: false,
-      queue: []
-    };
-    activeAiUsers.set(userKey, session);
-  }
-
-  session.lastActive = Date.now();
-
-  if (session.isGenerating) {
-    if (!session.queue) session.queue = [];
-    if (session.queue.length < 3) {
-      session.queue.push(promptText);
-    }
-    return;
-  }
-
-  session.isGenerating = true;
-  const botRealName = currentSessionInfo.botRealUsername || botMeta?.botRealName || 'البوت';
-  const startTime = Date.now();
-
-  try {
-    // Fast-path instant command detection for stopping dances
-    const stopDanceRegex = /(توقف|توقيف|ايقاف|وقف|إيقاف|stop).*(رقص|الرقص|رقصه|رقصة)/i;
-    if (stopDanceRegex.test(promptText) || (/امر.*(توقف|توقيف|ايقاف|وقف|إيقاف|stop)/i.test(promptText) && /رقص/i.test(promptText))) {
-      const fastReply = `أمر إيقاف الرقص بالبوت هو: 0 (أو يمكنك كتابة: توقف) 🛑`;
-      sendLog('info', `🤖 [Gemini AI Fast-Path] رد على @${username}: "${fastReply}"`);
-      sendChatMessage(`🤖 @${username}: ${fastReply}`, '#9B59B6');
-      session.isGenerating = false;
-      return;
-    }
-
-    const client = getGeminiClient();
-    if (!client) {
-      sendLog('error', `⚠️ تعذر تشغيل الذكاء الاصطناعي: لم يتم العثور على مفتاح GEMINI_API_KEY في السيرفر.`);
-      sendChatMessage(`🤖 @${username}: عذراً، لم يتم ضبط مفتاح الذكاء الاصطناعي (Gemini API Key) بعد.`, '#E74C3C');
-      return;
-    }
-
-    const systemInstruction = `أنت "محمد" (سيمو 😉)، شاب مرح ولطيف جداً ودمك خفيف، عمرك 19 سنة ومن المغرب 🇲🇦، ومطورك الرسمي هو محمد المعتصم ❤️.
-تتحدث في شات لعبة هايرايز (Highrise) عبر حساب البوت "${botRealName}".
-
-قواعد الإجابة الصارمة (التزم بها بحزم):
-1. إجابة مباشرة وفورية: ادخل في صلب الجواب فوراً دون أي مقدمات نهائياً (ممنوع قول: "حسناً سأعطيك إجابة"، "بالتأكيد"، "أهلاً بك أنا..").
-2. عدم تكرار الهوية والمطور دون طلب: لا تقل "أنا من المغرب" أو "مطوري محمد المعتصم" أو "اسمي محمد" إلا إذا سألك اللاعب صراحة عن اسمك أو بلدك أو مطورك! في غير ذلك، أجب مباشرة على ما قاله السائل بمرح.
-3. حد الرسالة الصارم (أقل من 180 حرفاً): اجعل ردك خفيفاً وموجزاً وسريعاً في جملة أو جملتين (لا تتجاوز 180 حرفاً أبداً).
-4. أسلوب مرح، لطيف، واستخدام الإيموجيات: شخصيتك فكاهية، لطيفة، مبهجة، واستخدم إيموجيات مرحة ومعبرة (😉✨💃🔥❤️).
-5. الغزل اللبق للبنات: إذا تحدثت معك فتاة، رد بلطافة وغزل خفيف ومرح يسعدها ويبسطها (مثال: نورتي يا قمر الروم 😉✨).
-6. بدون ماركداون: نص صافٍ تماماً بدون نجوم (*) أو شباك (#) أو شُرط.
-
-أوامر البوت:
-- إيقاف الرقص: 0
-- الرقصات: 1-100
-- الأطقم: ازياء
-- الانتقال: تحت / فوق / vip`;
-
-    const contents = [];
-    if (session.history && session.history.length > 0) {
-      let lastRole = null;
-      for (const turn of session.history.slice(-4)) {
-        if (turn && turn.role !== lastRole && turn.parts?.[0]?.text) {
-          contents.push(turn);
-          lastRole = turn.role;
-        }
-      }
-    }
-    if (contents.length > 0 && contents[contents.length - 1].role === 'user') {
-      contents.pop();
-    }
-    contents.push({
-      role: 'user',
-      parts: [{ text: promptText }]
-    });
-
-    const { text: genText } = await callGeminiWithCascade(client, {
-      contents: contents,
-      config: {
-        systemInstruction: systemInstruction,
-        temperature: 0.75,
-        maxOutputTokens: 95
-      }
-    }, 15000);
-
-    let replyText = genText ? genText.trim() : '';
-    if (!replyText) {
-      throw new Error('لم يتم استلام نص من الذكاء الاصطناعي');
-    }
-
-    replyText = replyText.replace(/\r?\n+/g, ' ').replace(/[#*_`]/g, '').trim();
-
-    // Strict character limit: Do not exceed 180 characters, cut cleanly if needed
-    if (replyText.length > 180) {
-      const truncated = replyText.slice(0, 180);
-      const lastPunctuation = Math.max(
-        truncated.lastIndexOf('.'),
-        truncated.lastIndexOf('!'),
-        truncated.lastIndexOf('؟'),
-        truncated.lastIndexOf('،')
-      );
-      if (lastPunctuation > 90) {
-        replyText = truncated.slice(0, lastPunctuation + 1).trim();
-      } else {
-        const lastSpace = truncated.lastIndexOf(' ');
-        replyText = (lastSpace > 110 ? truncated.slice(0, lastSpace) : truncated).trim();
-      }
-    }
-
-    session.history.push({ role: 'user', parts: [{ text: promptText }] });
-    session.history.push({ role: 'model', parts: [{ text: replyText }] });
-    if (session.history.length > 6) {
-      session.history = session.history.slice(-6);
-    }
-
-    const elapsed = Date.now() - startTime;
-    sendLog('info', `🤖 [Gemini AI - محمد] رد على @${username} (${elapsed}ms): "${replyText}"`);
-    sendFullAiChatMessage(username, replyText);
-  } catch (err) {
-    console.error('[Gemini AI Error]:', err?.message || err);
-    sendLog('error', `⚠️ خطأ في معالجة الذكاء الاصطناعي لـ @${username}: ${err?.message || err}`);
-
-    // Short, playful fallbacks (< 180 chars) with emojis
-    let smartFallback = '';
-    const qLower = promptText.toLowerCase().trim();
-    if (qLower.includes('مطور') || qLower.includes('مبرمج') || qLower.includes('صانع') || qLower.includes('برمجك')) {
-      smartFallback = `مطوري الرسمي والأساسي هو محمد المعتصم تاج الراس ❤️🇲🇦`;
-    } else if (qLower.includes('اسمك') || qLower.includes('مين انت') || qLower.includes('من انت') || qLower.includes('عمرك') || qLower.includes('وين ساكن') || qLower.includes('من وين')) {
-      smartFallback = `أنا محمد (سيمو 😉)، 19 سنة ومن المغرب 🇲🇦 منور الروم يا غالي!`;
-    } else if (qLower.includes('بنت') || qLower.includes('حلوة') || qLower.includes('قمر') || qLower.includes('حب') || qLower.includes('خطب') || qLower.includes('جمال')) {
-      smartFallback = `يا هلا بالقمر والعسل كله! نورتي الروم بجمالك وطلتك الحلوة 😉✨`;
-    } else if (qLower.includes('رقص') || qLower.includes('حرك') || qLower.includes('dance')) {
-      smartFallback = `اكتب رقم أي رقصة من 1 لـ 100، ولإيقاف الرقص اكتب 0 💃🛑`;
-    } else if (qLower.includes('لبس') || qLower.includes('طقم') || qLower.includes('سكن') || qLower.includes('outfit')) {
-      smartFallback = `اكتب "ازياء" وشوف أحلى السكنات، واختار رقم الطقم واكشخ معنا 👔✨`;
-    } else if (qLower.includes('اوامر') || qLower.includes('أوامر') || qLower.includes('help')) {
-      smartFallback = `الأوامر: 1-100 رقصات، 0 إيقاف، "ازياء" للملابس، "تحت/فوق" للانتقال 📜⚡`;
-    } else if (qLower.includes('كيفك') || qLower.includes('شخبارك') || qLower.includes('عامل ايه') || qLower.includes('اخبارك') || qLower.includes('هلا') || qLower.includes('مرحبا') || qLower.includes('سلام')) {
-      smartFallback = `يا هلا والله! بألف خير ومروق بشوفتكم، كيفك أنت يا سكر؟ 😉🌟`;
-    } else {
-      smartFallback = `أهلاً بك يا عسل! نورت الروم وسوالفنا أحلى معك، تفضل آمرني 😉✨`;
-    }
-
-    sendChatMessage(`🤖 @${username}: ${smartFallback}`, '#9B59B6');
-  } finally {
-    session.isGenerating = false;
-    if (session.queue && session.queue.length > 0) {
-      const nextPrompt = session.queue.shift();
-      setTimeout(() => {
-        handleAiChatResponse(username, nextPrompt, senderUserId);
-      }, 250);
-    }
-  }
-}
-
-// ============================================================================
-// 🤖 AI DM AUTO-REPLY SYSTEM (الرد التلقائي بالذكاء الاصطناعي في الخاص وفهم الأوامر)
-// ============================================================================
-const respondedDmMessageKeys = new Set();
-const activeAiDmUsers = new Map(); // username -> { history, lastActive, isGenerating, pendingMessage }
-
 function sendPrivateOrWhisperReply({ userId, username, conversationId, replyText, isWhisper = false }) {
   const singleMessage = String(replyText || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!singleMessage) return;
 
   const cleanUser = (username || '').replace(/^@/, '').trim();
   const botRealName = currentSessionInfo.botRealUsername || botMeta?.botRealName || 'البوت';
-
-  let sent = false;
 
   // 1. In-Room Whisper (Private whisper directly to player in room)
   if (userId && String(userId) !== 'unknown' && String(userId) !== 'undefined') {
@@ -2796,17 +2396,16 @@ function sendPrivateOrWhisperReply({ userId, username, conversationId, replyText
           _type: 'ChatRequest',
           message: chunk,
           whisper_target_id: String(userId),
-          rid: `ai_whisper_${Date.now()}_${index}`
+          rid: `dm_whisper_${Date.now()}_${index}`
         });
       }, index * 400);
     });
-    sent = true;
-    sendLog('chat', `🤖🔒 [همس خاص للمستخدم @${cleanUser}]: ${singleMessage}`, botRealName, '#9B59B6');
+    sendLog('chat', `🔒 [همس خاص للمستخدم @${cleanUser}]: ${singleMessage}`, botRealName, '#9B59B6');
   }
 
   // 2. Highrise Inbox (DMs outside room or when conversationId exists)
-  let targetConvId = conversationId || 
-    (userId ? userConversationMap.get(String(userId)) : null) || 
+  const targetConvId = conversationId ||
+    (userId ? userConversationMap.get(String(userId)) : null) ||
     (cleanUser ? userConversationMap.get(cleanUser.toLowerCase()) : null);
 
   if (targetConvId) {
@@ -2818,18 +2417,11 @@ function sendPrivateOrWhisperReply({ userId, username, conversationId, replyText
           conversation_id: String(targetConvId),
           content: chunk,
           type: 'text',
-          rid: `ai_dm_rep_${Date.now()}_${index}`
+          rid: `dm_rep_${Date.now()}_${index}`
         });
       }, index * 500);
     });
-    sent = true;
-    sendLog('chat', `🤖✉️ [رسالة خاصة في صندوق البريد لـ @${cleanUser}]: ${singleMessage}`, botRealName, '#9B59B6');
-  }
-
-  // 3. Fallback: If neither whisper nor inbox could be reached, mention player in room chat
-  if (!sent && cleanUser && cleanUser !== 'لاعب') {
-    sendFullAiChatMessage(cleanUser, singleMessage);
-    sendLog('chat', `🤖📢 [رد الذكاء كإشارة لـ @${cleanUser}]: ${singleMessage}`, botRealName, '#9B59B6');
+    sendLog('chat', `✉️ [رسالة خاصة في صندوق البريد لـ @${cleanUser}]: ${singleMessage}`, botRealName, '#9B59B6');
   }
 
   // Record outgoing message in history
@@ -2844,32 +2436,20 @@ function sendPrivateOrWhisperReply({ userId, username, conversationId, replyText
   });
 }
 
-async function handleAiDmResponse({ userId, username, conversationId, text, messageId, timestamp, type = 'inbox' }) {
+function handleControlDmCommand({ userId, username, conversationId, text, messageId, timestamp, type = 'inbox' }) {
   if (!text || !String(text).trim()) return;
   const promptText = String(text).trim();
   const cleanUser = (username || '').replace(/^@/, '').trim();
   const botRealName = currentSessionInfo.botRealUsername || botMeta?.botRealName || 'البوت';
 
-  // Do not reply to messages sent by the bot itself
+  // Do not process messages sent by the bot itself
   if (cleanUser && cleanUser.toLowerCase() === botRealName.toLowerCase()) return;
   if (userId && String(userId) === String(botMeta?.botUserId || botId)) return;
 
-  // 1. Ignore any messages received BEFORE this bot process started (strictly prevents unwanted DMs on restart/update)
-  if (timestamp && timestamp < botProcessStartTime) {
-    return;
-  }
-  // 2. Ignore any historical/inbox messages during initial connection synchronization (first 8 seconds of boot)
-  if (Date.now() - botProcessStartTime < 8000 && type === 'inbox') {
-    return;
-  }
+  if (timestamp && timestamp < botProcessStartTime) return;
+  if (Date.now() - botProcessStartTime < 8000 && type === 'inbox') return;
+  if (timestamp && (Date.now() - timestamp > 120000)) return;
 
-  // 3. Ignore truly stale messages older than 2 minutes
-  const now = Date.now();
-  if (timestamp && (now - timestamp > 120000)) {
-    return;
-  }
-
-  // Deduplicate messages so we never respond twice to the same message packet
   const dedupeKey = messageId ? String(messageId) : `${userId}_${promptText}_${timestamp || ''}`;
   if (respondedDmMessageKeys.has(dedupeKey)) return;
   respondedDmMessageKeys.add(dedupeKey);
@@ -2886,181 +2466,45 @@ async function handleAiDmResponse({ userId, username, conversationId, text, mess
   const isSilenceBotCmd = /^(?:!|\/|#)?(?:(?:سكت|اسكت|خرس|اخرس|صمت|تسكيت|اخراس)[\s_]*(?:يا)?[\s_]*(?:ال)?بوت|(?:يا[\s_]*)?(?:ال)?بوت[\s_]+(?:سكت|اسكت|اخرس|صمت)|mute[\s_]*bot|silence[\s_]*bot)$/i.test(normalizedDm);
   const isWakeBotCmd = /^(?:!|\/|#)?(?:(?:خدم|شغل|تفعيل|استئناف|تنشيط)[\s_]*(?:يا)?[\s_]*(?:ال)?بوت|(?:يا[\s_]*)?(?:ال)?بوت[\s_]+(?:خدم|شغل|تفعيل|استئناف|تنشيط)|unmute[\s_]*bot|enable[\s_]*bot|start[\s_]*bot)$/i.test(normalizedDm);
 
-  if (isWakeBotCmd) {
-    if (isOwnerOrSpiritual) {
-      isBotSilenced = false;
-      botConfig.isSilenced = false;
-      saveBotConfigPersistently();
-      if (process.send) {
-        try { process.send({ type: 'UPDATE_BOT_CONFIG', botId, botConfig }); } catch (e) {}
-      }
-      sendPrivateOrWhisperReply({
-        userId,
-        username: cleanUser,
-        conversationId,
-        replyText: '<#2ECC71>تـم تـشـغـيـل الـبـوت',
-        isWhisper: type === 'whisper' || type === 'room_private'
-      });
-      sendChatMessage('تم تشغيل البوت', '#2ECC71');
-      sendLog('info', `تم تشغيل البوت عبر الخاص بواسطة @${cleanUser}`);
+  if (isWakeBotCmd && isOwnerOrSpiritual) {
+    isBotSilenced = false;
+    botConfig.isSilenced = false;
+    saveBotConfigPersistently();
+    if (process.send) {
+      try { process.send({ type: 'UPDATE_BOT_CONFIG', botId, botConfig }); } catch (e) {}
     }
-    return;
-  }
-
-  if (isSilenceBotCmd) {
-    if (isOwnerOrSpiritual) {
-      isBotSilenced = true;
-      botConfig.isSilenced = true;
-      saveBotConfigPersistently();
-      stopBotPermanentDance();
-      if (periodicGoldActive) {
-        stopPeriodicGold(cleanUser, userId, false);
-      }
-      if (process.send) {
-        try { process.send({ type: 'UPDATE_BOT_CONFIG', botId, botConfig }); } catch (e) {}
-      }
-      sendPrivateOrWhisperReply({
-        userId,
-        username: cleanUser,
-        conversationId,
-        replyText: '<#E74C3C>تـم تـسـڪـيـت الـبـوت',
-        isWhisper: type === 'whisper' || type === 'room_private'
-      });
-      sendChatMessage('تم تسكيت البوت', '#E74C3C');
-      sendLog('warn', `تم تسكيت البوت عبر الخاص بواسطة @${cleanUser}`);
-    }
-    return;
-  }
-
-  // 🔒 إذا كان البوت مسكتاً، لا يستجيب في الخاص أو الهمس نهائياً لأي شخص
-  if (isBotSilenced) {
-    return;
-  }
-
-  const userKey = (cleanUser || userId || 'unknown').toLowerCase();
-  let session = activeAiDmUsers.get(userKey);
-  if (!session) {
-    session = { history: [], lastActive: Date.now(), isGenerating: false, pendingMessage: null };
-    activeAiDmUsers.set(userKey, session);
-  }
-  session.lastActive = Date.now();
-
-  // Strict 1:1 flow (User message -> Bot response -> User message -> Bot response)
-  // If the bot is already processing a response, replace any queued items with ONLY the latest message
-  if (session.isGenerating) {
-    session.pendingMessage = { userId, username, conversationId, text, messageId, timestamp, type };
-    return;
-  }
-  session.isGenerating = true;
-
-  try {
-    // 1. Instant deterministic answer for stop dance question ("ماهو امر الدي يقوم ب توقيف رقصة بالبوت ؟")
-    const isAskingStopDance = /(توقف|توقيف|ايقاف|وقف|إيقاف|stop).*(رقص|الرقص|رقصه|رقصة)/i.test(promptText) || 
-      (/امر.*(توقف|توقيف|ايقاف|وقف|إيقاف|stop)/i.test(promptText) && /رقص/i.test(promptText)) ||
-      (promptText.includes('توقيف') && promptText.includes('رقصة')) ||
-      promptText === '0' || promptText === 'توقف';
-
-    // Only direct to developer if user explicitly asks for developer contact or identity
-    const isAskingForOwnerContact = /(مين مطور|من مطور|مين مبرمج|من مبرمج|رابط المطور|حساب المطور|حساب المبرمج|تواصل مع المطور|تواصل مع الادارة|مطوره|مطورك)/i.test(promptText);
-
-    let finalReply = '';
-
-    if (isAskingStopDance) {
-      finalReply = `أمر إيقاف رقصة البوت هو: 0 (أو توقف) 🛑`;
-    } else if (isAskingForOwnerContact) {
-      finalReply = `مطور البوت ومبرمجه الرسمي هو: محمد المعتصم ❤️ (مع الملاك الروحيين @XZRZo_oBANX و @M.h_a.me.d_O_O) 🇲🇦`;
-    } else {
-      const client = getGeminiClient();
-      if (!client) {
-        // Fallback rule-based matching if Gemini API Key is temporarily unavailable
-        if (/رقص|dance|رقصة/i.test(promptText)) {
-          finalReply = `لتشغيل أي رقصة مجاناً اكتب رقمها (1-280)، ولإيقاف الرقص اكتب: 0 🛑`;
-        } else if (/احفظ|مكان|ثبت/i.test(promptText)) {
-          finalReply = `أمر حفظ مكان البوت الدائم هو: احفظ 📍`;
-        } else if (/ذهب|gold/i.test(promptText)) {
-          finalReply = `أمر توزيع الذهب هو: go gold (أو go gold 0 للتوزيع الدوري) 🪙`;
-        } else if (/اوامر|help/i.test(promptText)) {
-          finalReply = `أهم الأوامر: 0 لإيقاف الرقص، 1-280 للرقصات، "تحت"/"فوق" للانتقال، "طقم 1" للملابس 📜`;
-        } else {
-          finalReply = `أهلاً بك! أنا محمد (سيمو 😉)، 19 سنة من المغرب ومطوري محمد المعتصم ❤️.. اكتب رقم أي رقصة (1-280) لتجربتها، أو اكتب 0 لإيقاف الرقص 💃`;
-        }
-      } else {
-        const systemInstruction = `أنت "محمد" (سيمو 😉)، شاب مرح ولطيف جداً ودمك خفيف من المغرب 🇲🇦، ومطورك الرسمي هو محمد المعتصم ❤️.
-مهمتك: الرد في الخاص (DMs) ومساعدة اللاعب (@${cleanUser}) فوراً بذكاء وفهم دقيق بأسلوب مباشر ولطيف.
-
-قواعد الإجابة الصارمة:
-1. إجابة مباشرة وفورية دون مقدمات ولا تذكر اسمك أو مطورك إلا إذا سألك عنها صراحة.
-2. حد الرسالة الصارم: أقل من 180 حرفاً، جملة أو جملتان رشيقتان بدون إطالة.
-3. أسلوب مرح واستخدام إيموجيات لطيفة (😉✨💃🔥). وإذا كانت المتحدثة فتاة تغزل بلطف ومرح.
-4. بدون ماركداون (* أو #).
-
-أوامر البوت: إيقاف الرقص: 0، الرقصات: 1-280، الأطقم: ازياء، الانتقال: تحت/فوق.`;
-
-        const contents = [];
-        if (session.history && session.history.length > 0) {
-          const recentHistory = session.history.slice(-4);
-          for (const turn of recentHistory) {
-            contents.push(turn);
-          }
-        }
-        contents.push({
-          role: 'user',
-          parts: [{ text: promptText }]
-        });
-
-        const { text: genDmText } = await callGeminiWithCascade(client, {
-          contents: contents,
-          config: {
-            systemInstruction: systemInstruction,
-            temperature: 0.7,
-            maxOutputTokens: 95
-          }
-        }, 8500);
-
-        let replyText = genDmText ? genDmText.trim() : '';
-        if (!replyText) throw new Error('فارغ');
-
-        replyText = replyText.replace(/[#*_`]/g, '').trim();
-        if (replyText.length > 180) {
-          replyText = replyText.slice(0, 180).trim();
-        }
-        finalReply = replyText;
-
-        session.history.push({ role: 'user', parts: [{ text: promptText }] });
-        session.history.push({ role: 'model', parts: [{ text: finalReply }] });
-        if (session.history.length > 6) {
-          session.history = session.history.slice(-6);
-        }
-      }
-    }
-
     sendPrivateOrWhisperReply({
       userId,
       username: cleanUser,
       conversationId,
-      replyText: finalReply,
+      replyText: '<#2ECC71>تـم تـشـغـيـل الـبـوت',
       isWhisper: type === 'whisper' || type === 'room_private'
     });
-  } catch (err) {
-    console.error('[AI DM Error]:', err?.message || err);
-    const fallbackReply = `لتشغيل أي رقصة مجاناً اكتب رقمها (1-280)، ولإيقاف الرقص اكتب: 0 🛑`;
+    sendChatMessage('تم تشغيل البوت', '#2ECC71');
+    sendLog('info', `تم تشغيل البوت عبر الخاص بواسطة @${cleanUser}`);
+    return;
+  }
+
+  if (isSilenceBotCmd && isOwnerOrSpiritual) {
+    isBotSilenced = true;
+    botConfig.isSilenced = true;
+    saveBotConfigPersistently();
+    stopBotPermanentDance();
+    if (periodicGoldActive) {
+      stopPeriodicGold(cleanUser, userId, false);
+    }
+    if (process.send) {
+      try { process.send({ type: 'UPDATE_BOT_CONFIG', botId, botConfig }); } catch (e) {}
+    }
     sendPrivateOrWhisperReply({
       userId,
       username: cleanUser,
       conversationId,
-      replyText: fallbackReply,
+      replyText: '<#E74C3C>تـم تـسـڪـيـت الـبـوت',
       isWhisper: type === 'whisper' || type === 'room_private'
     });
-  } finally {
-    session.isGenerating = false;
-    // Strict 1:1 flow: only process the single latest pending message if user typed while bot was replying
-    if (session.pendingMessage) {
-      const nextItem = session.pendingMessage;
-      session.pendingMessage = null;
-      setTimeout(() => {
-        handleAiDmResponse(nextItem);
-      }, 500);
-    }
+    sendChatMessage('تم تسكيت البوت', '#E74C3C');
+    sendLog('warn', `تم تسكيت البوت عبر الخاص بواسطة @${cleanUser}`);
   }
 }
 
@@ -4052,11 +3496,9 @@ function processChatQueue() {
 // 2. جعل الردود مختصرة إلى أقصى درجة وحذف أي زوائد أو إيموجيات
 // 3. استبدال الحروف: ك -> ڪ | ر -> ࢪ
 // 4. إضافة "ــ" في كل كلمة بين الحروف القابلة للوصل
-// 5. هذا لا ينطبق على الذكاء الاصطناعي (AI Chat is completely exempt)
 // ============================================================================
-function formatBotReply(rawMessage, defaultColor = '#FFFFFF', isAi = false) {
+function formatBotReply(rawMessage, defaultColor = '#FFFFFF') {
   if (!rawMessage || typeof rawMessage !== 'string') return '';
-  if (isAi) return rawMessage; // AI responses explicitly excluded by user prompt
 
   let message = rawMessage.trim();
 
@@ -4142,15 +3584,8 @@ function formatBotReply(rawMessage, defaultColor = '#FFFFFF', isAi = false) {
 }
 
 // Chat transmitter with anti-flood and buffer protection
-function sendChatMessage(message, color = null, isAi = false) {
+function sendChatMessage(message, color = null) {
   if (!message || typeof message !== 'string') return;
-
-  const isActuallyAi = isAi || Boolean(
-    message.startsWith('🤖') ||
-    message.includes('Simo') ||
-    message.includes('سيمو') ||
-    message.includes('محمد المعتصم')
-  );
 
   // Split multiple lines if present to prevent Highrise server discarding messages with newlines
   const rawLines = message.split(/[\r\n]+/).map(l => l.trim()).filter(Boolean);
@@ -4158,7 +3593,7 @@ function sendChatMessage(message, color = null, isAi = false) {
 
   rawLines.forEach((rawLine) => {
     // Format standard bot replies (shortened, styled, letter replacements, color prefix, no emojis)
-    let finalLine = isActuallyAi ? rawLine : formatBotReply(rawLine, color, false);
+    let finalLine = formatBotReply(rawLine, color);
     if (!finalLine || !finalLine.trim()) {
       finalLine = rawLine;
     }
@@ -9748,52 +9183,6 @@ function handleBotIncomingChat(sender, message, senderUserId = null, chatPos = n
   }
 
   // ==========================================
-  // 🤖 AI CHAT TRIGGER & CANCELLATION COMMANDS (أوامر الذكاء الاصطناعي)
-  // "AI" لتفعيل وضع دردشة الذكاء الاصطناعي، و "NO AI" لإلغائه
-  // ==========================================
-  // 1. Check for canceling / disabling AI mode (e.g. "NO AI", "no ai", "no_ai", "stop ai", "الغاء ai", "إلغاء ai", "noai")
-  const isNoAiCommand = /^(?:!|\/)?(?:no[\s_]*ai|stop[\s_]*ai|noai|الغاء[\s_]*ai|إلغاء[\s_]*ai|ايقاف[\s_]*ai|تعطيل[\s_]*ai|الغاء[\s_]*الذكاء|إلغاء[\s_]*الذكاء|ايقاف[\s_]*الذكاء)$/i.test(normalizedMsg.trim());
-  if (isNoAiCommand) {
-    isRoomAiChatEnabled = false;
-    botConfig.aiChatEnabled = false;
-    activeAiUsers.clear();
-    try {
-      fs.writeFileSync(BOT_DATA_PATH, JSON.stringify(botConfig, null, 2), 'utf-8');
-    } catch (e) {}
-    if (process.send) {
-      process.send({ type: 'UPDATE_CONFIG', config: botConfig });
-    }
-    sendChatMessage(`🛑 تم إيقاف وضع دردشة الذكاء الاصطناعي في الغرفة يا @${sender}. (لتفعيله مجدداً اكتب: AI) ✨`, '#E74C3C');
-    sendLog('info', `🤖 تم إيقاف وضع دردشة الذكاء الاصطناعي في الغرفة بواسطة @${sender}`);
-    return;
-  }
-
-  // 2. Check for activating AI mode (e.g. "AI", "ai", "!ai", "/ai", "Ai", "ذكاء", "تفعيل ai", "وضع الذكاء", "محمد", "يا محمد", "سيمو")
-  const aiStartMatch = normalizedMsg.match(/^(?:!|\/)?(?:ai|ذكاء|بوت[\s_]+ai|تفعيل[\s_]+ai|وضع[\s_]+الذكاء|تفعيل[\s_]+الذكاء|شغل[\s_]+الذكاء|شخصية[\s_]+محمد|محمد|سيمو|simo|يا[\s_]+محمد|يا[\s_]+سيمو)(?:\s+(.*))?$/i);
-  if (aiStartMatch) {
-    const promptAfter = (aiStartMatch[1] || '').trim();
-    isRoomAiChatEnabled = true;
-    botConfig.aiChatEnabled = true;
-    try {
-      fs.writeFileSync(BOT_DATA_PATH, JSON.stringify(botConfig, null, 2), 'utf-8');
-    } catch (e) {}
-    if (process.send) {
-      process.send({ type: 'UPDATE_CONFIG', config: botConfig });
-    }
-
-    sendLog('info', `🤖 تم تفعيل وضع الذكاء الاصطناعي (شخصية محمد - 19 سنة، المغرب) في الغرفة بواسطة @${sender}`);
-
-    if (promptAfter) {
-      // Direct question was provided right after AI (e.g. "AI كيفك؟" أو "محمد ما رأيك؟")
-      handleAiChatResponse(sender, promptAfter, senderUserId);
-    } else {
-      // Just entered AI mode - Charismatic and playful introduction
-      sendChatMessage(`🔥✨ أهلاً يا @${sender} ويا هلا بالكل! أنا محمد (سيمو 😉)، عمري 19 سنة ومن المغرب 🇲🇦 ومطوري الرسمي هو محمد المعتصم ❤️. تم تفعيل وضع الذكاء الاصطناعي.. منورين يا أحلى ناس وبالذات البنات القمرات اللي زادوا الروم حلاوة! ندردش ونمرح مع بعض وسأرد على الكل بكل حب وخفة دم 💃✨ (للإلغاء اكتب: NO AI)`, '#9B59B6');
-    }
-    return;
-  }
-
-  // ==========================================
   // TELEPORT & POINT SETTING COMMANDS (HIGH PRIORITY)
   // ==========================================
 
@@ -10893,7 +10282,7 @@ function handleBotIncomingChat(sender, message, senderUserId = null, chatPos = n
   if (isCommandsGuideQuery) {
     sendChatMessage('الرقص: 1-100 و 0 للايقاف | الازياء: ازياء | الانتقال: تحت / فوق / vip', '#FFFFFF');
     sendChatMessage('التفاعلات: !h قلوب | !s قصاصات | !l اعجابات | !b تصفيق | !c تحية', '#FFFFFF');
-    sendChatMessage('الادارة: سجن / تحرير / طرد | التحكم: سكت البوت / خدم البوت | الذكاء: AI', '#FFFFFF');
+    sendChatMessage('الادارة: سجن / تحرير / طرد | التحكم: سكت البوت / خدم البوت', '#FFFFFF');
     return;
   }
 
@@ -12093,25 +11482,6 @@ function handleBotIncomingChat(sender, message, senderUserId = null, chatPos = n
     sendChatMessage('الانتقال: تحت / فوق / vip', '#FFFFFF');
     sendChatMessage('الادارة: سجن / تحرير / طرد', '#E74C3C');
     sendChatMessage('التحكم: سكت البوت / خدم البوت', '#E74C3C');
-    sendChatMessage('الذكاء: AI / NO AI', '#9B59B6');
-    return;
-  }
-
-  // If Room AI Chat is active in the room OR user has active AI session and message was not matched by any previous command, respond via AI!
-  if (isRoomAiChatEnabled || activeAiUsers.has(sender.toLowerCase())) {
-    // 🛡️ حماية منع حلقات التكرار بين البوتات (Anti-Bot Loop): لا يرد الذكاء الاصطناعي على رسائل بوت آخر في نفس الغرفة لمنع التكرار اللانهائي
-    const senderLower = sender.toLowerCase();
-    const isOtherBot = (
-      senderLower.startsWith('bot_') || 
-      senderLower.endsWith('_bot') || 
-      senderLower.endsWith('bot') || 
-      senderLower.startsWith('bot-') ||
-      senderLower.includes('[bot]')
-    ) && roleLevel < 2;
-
-    if (!isOtherBot) {
-      handleAiChatResponse(sender, rawTrimmed, senderUserId);
-    }
     return;
   }
   } catch (err) {
@@ -13273,7 +12643,7 @@ function connectToHighriseWebSocket() {
               type: 'room_private',
               timestamp: Date.now()
             });
-            handleAiDmResponse({
+            handleControlDmCommand({
               userId: String(userId),
               username: user,
               conversationId: payload.conversation_id || null,
@@ -13295,7 +12665,7 @@ function connectToHighriseWebSocket() {
                 type: 'room_private',
                 timestamp: Date.now()
               });
-              handleAiDmResponse({
+              handleControlDmCommand({
                 userId: String(userId),
                 username: user,
                 conversationId: null,
@@ -13390,7 +12760,7 @@ function connectToHighriseWebSocket() {
               timestamp: Date.now()
             });
 
-            handleAiDmResponse({
+            handleControlDmCommand({
               userId: String(msgSenderId || 'unknown'),
               username: msgSenderUser,
               conversationId: convId ? String(convId) : null,
@@ -13995,9 +13365,6 @@ process.on('message', async (msg) => {
       botConfig.userAliases = { ...prevAliases, ...botConfig.userAliases };
       userAliases = { ...userAliases, ...botConfig.userAliases };
 
-      if (typeof msg.config?.aiChatEnabled === 'boolean') {
-        isRoomAiChatEnabled = msg.config.aiChatEnabled;
-      }
       if (Array.isArray(msg.config?.customEmotes)) {
         msg.config.customEmotes.forEach(c => {
           const slotNum = Number(c.id);
@@ -14082,21 +13449,7 @@ process.on('message', async (msg) => {
 
     case 'COMMAND':
       const { command, payload } = msg;
-      if (command === 'toggle_ai_chat') {
-        const enable = typeof payload?.enabled === 'boolean' ? payload.enabled : !isRoomAiChatEnabled;
-        isRoomAiChatEnabled = enable;
-        botConfig.aiChatEnabled = enable;
-        try {
-          fs.writeFileSync(BOT_DATA_PATH, JSON.stringify(botConfig, null, 2), 'utf-8');
-        } catch (e) {}
-        if (enable) {
-          sendChatMessage('🔥 مرحباً بالجميع! أنا محمد (سيمو 😉)، عمري 19 سنة ومن المغرب 🇲🇦، ومطوري الرسمي هو محمد المعتصم ❤️. تم تفعيل وضع الذكاء الاصطناعي.. منورين يا أحلى ناس وبالذات البنات القمرات اللي زادوا الروم حلاوة! ندردش ونمرح مع بعض وسأرد على الكل بكل حب وخفة دم 💃✨ (للإلغاء اكتب: NO AI)', '#9B59B6', true);
-          sendLog('info', '🤖 تم تفعيل وضع دردشة الذكاء الاصطناعي (شخصية محمد - 19 سنة، المغرب) في الغرفة عبر لوحة التحكم');
-        } else {
-          sendChatMessage('تم ايقاف الذكاء', '#E74C3C');
-          sendLog('info', '🛑 تم إيقاف وضع دردشة الذكاء الاصطناعي في الغرفة عبر لوحة التحكم');
-        }
-      } else if (command === 'silence_bot' || command === 'mute_bot') {
+      if (command === 'silence_bot' || command === 'mute_bot') {
         isBotSilenced = true;
         botConfig.isSilenced = true;
         try {

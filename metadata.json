@@ -2,5 +2,5 @@
   "name": "Highrise Multi-Bot System",
   "description": "نظام إدارة وبناء بوتات هايرايز المتعددة في الوقت الفعلي مع محرر أكواد والتحكم في الرسائل والألوان والأرقاص والأذونات.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
