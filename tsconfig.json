@@ -24,6 +24,7 @@
     "noEmit": true
   },
   "exclude": [
+    "api/index.mjs",
     "backups",
     "dist",
     "node_modules",

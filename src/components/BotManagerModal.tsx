@@ -12,7 +12,7 @@ interface BotManagerModalProps {
     apiToken: string;
     roomUrl: string;
     autoStart?: boolean;
-  }) => void;
+  }) => Promise<void> | void;
   editingBot?: BotType | null;
 }
 
@@ -30,9 +30,13 @@ export const BotManagerModal: React.FC<BotManagerModalProps> = ({
   const [parsedInfo, setParsedInfo] = useState<{ roomId: string; ownedRoomId: string; inviteId: string } | null>(null);
   const [testingToken, setTestingToken] = useState(false);
   const [tokenTestResult, setTokenTestResult] = useState<{ success: boolean; message: string } | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   useEffect(() => {
     setTokenTestResult(null);
+    setSaveError(null);
+    setIsSaving(false);
     if (editingBot) {
       setName(editingBot.name || '');
       setBotRealName(editingBot.botRealName || '');
@@ -132,20 +136,27 @@ export const BotManagerModal: React.FC<BotManagerModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !apiToken.trim() || !roomUrl.trim()) return;
+    if (!name.trim() || !apiToken.trim() || !roomUrl.trim() || isSaving) return;
 
-    onSaveBot({
-      id: editingBot?.id,
-      name,
-      botRealName: botRealName || name,
-      apiToken,
-      roomUrl,
-      autoStart
-    });
-
-    onClose();
+    setSaveError(null);
+    setIsSaving(true);
+    try {
+      await onSaveBot({
+        id: editingBot?.id,
+        name: name.trim(),
+        botRealName: (botRealName || name).trim(),
+        apiToken: apiToken.trim(),
+        roomUrl: roomUrl.trim(),
+        autoStart
+      });
+      onClose();
+    } catch (err: any) {
+      setSaveError(err?.message || 'حدث خطأ أثناء حفظ البوت، حاول مرة أخرى.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -302,21 +313,31 @@ export const BotManagerModal: React.FC<BotManagerModalProps> = ({
             </label>
           )}
 
+          {/* Save Error Feedback */}
+          {saveError && (
+            <div className="bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs p-3 rounded-xl flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <span>{saveError}</span>
+            </div>
+          )}
+
           {/* Submit Action */}
           <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#29293d]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs rounded-xl transition-all"
+              disabled={isSaving}
+              className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs rounded-xl transition-all disabled:opacity-50"
             >
               إلغاء
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium text-xs rounded-xl shadow-lg shadow-purple-600/25 transition-all flex items-center gap-1.5"
+              disabled={isSaving}
+              className="px-5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium text-xs rounded-xl shadow-lg shadow-purple-600/25 transition-all flex items-center gap-1.5 disabled:opacity-60"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{editingBot ? 'حفظ التغييرات' : 'إضافة وتشغيل البوت'}</span>
+              <span>{isSaving ? 'جاري الحفظ...' : (editingBot ? 'حفظ التغييرات' : 'إضافة وتشغيل البوت')}</span>
             </button>
           </div>
         </form>

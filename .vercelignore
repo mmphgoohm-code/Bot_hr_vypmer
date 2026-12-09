@@ -1,12 +1,6 @@
-# Keep private bot tokens, DMs, jail logs, backups, and env files out of Vercel deployments
-data/bots.json
-data/deleted_bot_ids.json
-data/bot_data_*.json
-data/bot_dms_*.json
-data/jailed_*.json
-data/room_*.json
 backups/
 python_bot/
+public/assets/aistudio/
 .env
 .env.*
 !.env.example

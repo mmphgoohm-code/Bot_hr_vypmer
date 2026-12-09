@@ -1,13 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build:client",
+  "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
   "functions": {
-    "api/**/*.ts": {
-      "includeFiles": "data/{custom_commands,custom_emotes,custom_outfits,teleport_points,user_aliases}.json"
+    "api/index.mjs": {
+      "includeFiles": "data/*.json"
     }
   },
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.mjs"
+    },
     {
       "source": "/((?!api/|assets/|highrise_bot_clothing_config\\.json|highrise_outfits\\.json).*)",
       "destination": "/index.html"

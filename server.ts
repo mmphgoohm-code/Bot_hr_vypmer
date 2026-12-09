@@ -33,22 +33,19 @@ if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 if (IS_VERCEL && fs.existsSync(BUNDLED_DATA_DIR)) {
-  const seedFiles = [
-    'custom_commands.json',
-    'custom_emotes.json',
-    'custom_outfits.json',
-    'teleport_points.json',
-    'user_aliases.json'
-  ];
-  for (const fileName of seedFiles) {
-    const src = path.join(BUNDLED_DATA_DIR, fileName);
-    const dest = path.join(DATA_DIR, fileName);
-    if (fs.existsSync(src) && !fs.existsSync(dest)) {
-      try {
-        fs.copyFileSync(src, dest);
-      } catch (e) {}
+  try {
+    const allSeedFiles = fs.readdirSync(BUNDLED_DATA_DIR);
+    for (const fileName of allSeedFiles) {
+      if (!fileName.endsWith('.json')) continue;
+      const src = path.join(BUNDLED_DATA_DIR, fileName);
+      const dest = path.join(DATA_DIR, fileName);
+      if (fs.existsSync(src) && !fs.existsSync(dest)) {
+        try {
+          fs.copyFileSync(src, dest);
+        } catch (e) {}
+      }
     }
-  }
+  } catch (e) {}
 }
 
 const BOTS_FILE = path.join(DATA_DIR, 'bots.json');
@@ -1695,8 +1692,11 @@ app.post('/api/bots', async (req, res) => {
   let detectedOwnerId = '';
 
   try {
-    const probed = await probeHighriseDetails(apiToken, targetRoomId);
-    if (probed.success) {
+    const probed = await Promise.race([
+      probeHighriseDetails(apiToken, targetRoomId),
+      new Promise<{ success: boolean }>((resolve) => setTimeout(() => resolve({ success: false }), 3200))
+    ]) as any;
+    if (probed && probed.success) {
       if (probed.botUsername) detectedRealName = probed.botUsername;
       if (probed.roomName) detectedRoomName = probed.roomName;
       if (probed.botUserId) detectedUserId = probed.botUserId;
@@ -1758,9 +1758,17 @@ app.post('/api/bots/probe', async (req, res) => {
 // Restore / Sync Backup from LocalStorage if server lost state
 app.post('/api/bots/sync-backup', (req, res) => {
   try {
-    const { bots: clientBots, configs: clientConfigs } = req.body;
+    const { bots: clientBots, configs: clientConfigs, deletedBotIds } = req.body;
     if (!Array.isArray(clientBots)) {
       return res.status(400).json({ error: 'Invalid backup payload' });
+    }
+
+    if (Array.isArray(deletedBotIds)) {
+      for (const delId of deletedBotIds) {
+        if (typeof delId === 'string') {
+          markBotAsPermanentlyDeleted(delId);
+        }
+      }
     }
 
     const serverBots = getBots();
@@ -1768,8 +1776,8 @@ app.post('/api/bots/sync-backup', (req, res) => {
 
     for (const cBot of clientBots) {
       if (!cBot || !cBot.id || isBotPermanentlyDeleted(cBot.id)) continue;
-      const existing = serverBots.find(b => b.id === cBot.id);
-      if (!existing) {
+      const existingIdx = serverBots.findIndex(b => b.id === cBot.id);
+      if (existingIdx === -1) {
         serverBots.push(cBot);
         updated = true;
         if (clientConfigs && clientConfigs[cBot.id]) {
@@ -1782,7 +1790,7 @@ app.post('/api/bots/sync-backup', (req, res) => {
       saveBots(serverBots);
     }
 
-    res.json({ success: true, count: serverBots.length, bots: serverBots });
+    res.json({ success: true, count: serverBots.length, bots: getBots() });
   } catch (e: any) {
     res.status(500).json({ success: false, error: e.message });
   }
@@ -1812,11 +1820,14 @@ app.put('/api/bots/:id', async (req, res) => {
   if (isCustomCode !== undefined) bots[botIndex].isCustomCode = isCustomCode;
   if (customCode !== undefined) bots[botIndex].customCode = customCode;
 
-  // If token or room changed, probe live details
+  // If token or room changed, probe live details (bounded timeout)
   if (apiToken || roomUrl) {
     try {
-      const probed = await probeHighriseDetails(bots[botIndex].apiToken, bots[botIndex].roomId);
-      if (probed.success) {
+      const probed = await Promise.race([
+        probeHighriseDetails(bots[botIndex].apiToken, bots[botIndex].roomId),
+        new Promise<{ success: boolean }>((resolve) => setTimeout(() => resolve({ success: false }), 3200))
+      ]) as any;
+      if (probed && probed.success) {
         if (probed.botUsername) bots[botIndex].botRealName = probed.botUsername;
         if (probed.roomName) bots[botIndex].roomName = probed.roomName;
         if (probed.botUserId) bots[botIndex].botUserId = probed.botUserId;
@@ -3255,7 +3266,8 @@ async function startServer() {
   if (IS_VERCEL) return;
 
   if (process.env.NODE_ENV !== 'production') {
-    const { createServer: createViteServer } = await import('vite');
+    const vitePkg = 'vite';
+    const { createServer: createViteServer } = await import(/* @vite-ignore */ vitePkg);
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

@@ -30,7 +30,8 @@ import {
   saveStoredActiveTab,
   getStoredBotConfig,
   saveStoredBotConfig,
-  removeStoredBot
+  removeStoredBot,
+  getDeletedBotsBlacklist
 } from './utils/localStorageCache';
 import { LayoutDashboard, HeartHandshake, Radio, Code2, Sliders, Terminal, Plus, AlertCircle, Music, Bot as BotIcon, Loader2, Shirt, MessageSquareLock, X } from 'lucide-react';
 
@@ -77,48 +78,59 @@ export default function App() {
     }
   }, [selectedBotId]);
 
-  // 1. Initial & Polling Load Bots List with LocalStorage Backup Sync
+  // 1. Initial & Polling Load Bots List with LocalStorage Backup Merge Sync
   const fetchBots = async () => {
+    const cachedBots = getStoredBots();
+    const deletedSet = getDeletedBotsBlacklist();
     try {
       const res = await fetch('/api/bots');
       if (res.ok) {
-        const data: Bot[] = await res.json();
-        
-        // If server returned bots, update state & LocalStorage
-        if (data.length > 0) {
-          setBots(data);
-          saveStoredBots(data);
+        const rawData = await res.json();
+        const serverBots: Bot[] = Array.isArray(rawData)
+          ? rawData.filter((b: Bot) => b && b.id && !deletedSet.has(b.id.toLowerCase()))
+          : [];
+
+        const missingOnServer = cachedBots.filter(cb => !serverBots.some(sb => sb.id === cb.id));
+
+        if (missingOnServer.length > 0) {
+          const merged = [...serverBots, ...missingOnServer];
+          setBots(merged);
+          saveStoredBots(merged);
           setSelectedBotId(prev => {
-            if (!prev || !data.some(b => b.id === prev)) {
-              return data[0].id;
+            if (!prev || !merged.some(b => b.id === prev)) {
+              return merged[0]?.id || null;
             }
             return prev;
           });
-        } else {
-          // If server returned 0 bots but client has cached bots, restore them to server
-          const cachedBots = getStoredBots();
-          if (cachedBots.length > 0) {
-            console.log('Restoring bots backup from LocalStorage to server...');
-            try {
-              const rawConfigs = localStorage.getItem('highrise_bot_configs_cache_v2');
-              const parsedConfigs = rawConfigs ? JSON.parse(rawConfigs) : {};
-              const restoreRes = await fetch('/api/bots/sync-backup', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ bots: cachedBots, configs: parsedConfigs })
-              });
-              if (restoreRes.ok) {
-                const restoredData = await restoreRes.json();
-                if (restoredData.bots && restoredData.bots.length > 0) {
-                  setBots(restoredData.bots);
-                  saveStoredBots(restoredData.bots);
-                  return;
-                }
-              }
-            } catch (e) {
-              console.warn('Backup restore error:', e);
-            }
+
+          try {
+            const rawConfigs = localStorage.getItem('highrise_bot_configs_cache_v2');
+            const parsedConfigs = rawConfigs ? JSON.parse(rawConfigs) : {};
+            await fetch('/api/bots/sync-backup', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                bots: merged,
+                configs: parsedConfigs,
+                deletedBotIds: Array.from(deletedSet)
+              })
+            });
+          } catch (e) {
+            console.warn('Backup sync notice:', e);
           }
+          return;
+        }
+
+        if (serverBots.length > 0) {
+          setBots(serverBots);
+          saveStoredBots(serverBots);
+          setSelectedBotId(prev => {
+            if (!prev || !serverBots.some(b => b.id === prev)) {
+              return serverBots[0].id;
+            }
+            return prev;
+          });
+        } else if (cachedBots.length === 0) {
           setBots([]);
           setSelectedBotId(null);
         }
@@ -388,31 +400,48 @@ export default function App() {
     autoStart?: boolean;
   }) => {
     if (botData.id) {
-      await fetch(`/api/bots/${botData.id}`, {
+      const res = await fetch(`/api/bots/${botData.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(botData)
       });
+      if (res.ok) {
+        const updatedBot: Bot = await res.json();
+        setBots(prev => {
+          const updated = prev.map(b => b.id === updatedBot.id ? updatedBot : b);
+          saveStoredBots(updated);
+          return updated;
+        });
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error || 'فشل تحديث بيانات البوت');
+      }
     } else {
       const res = await fetch('/api/bots', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(botData)
       });
-      if (res.ok) {
-        const created: Bot = await res.json();
-        setBots(prev => {
-          const updated = [...prev.filter(b => b.id !== created.id), created];
-          saveStoredBots(updated);
-          return updated;
-        });
-        setSelectedBotId(created.id);
-        saveStoredSelectedBotId(created.id);
-        setBotConfig(DEFAULT_BOT_CONFIG);
-        saveStoredBotConfig(created.id, DEFAULT_BOT_CONFIG);
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        if (res.status === 400) {
+          throw new Error(errData?.error || 'يرجى التحقق من جميع بيانات البوت');
+        }
+        throw new Error(errData?.error || 'تعذر حفظ البوت في الخادم، حاول مجدداً');
       }
+
+      const created: Bot = await res.json();
+      setBots(prev => {
+        const updated = [...prev.filter(b => b.id !== created.id), created];
+        saveStoredBots(updated);
+        return updated;
+      });
+      setSelectedBotId(created.id);
+      saveStoredSelectedBotId(created.id);
+      setBotConfig(DEFAULT_BOT_CONFIG);
+      saveStoredBotConfig(created.id, DEFAULT_BOT_CONFIG);
     }
-    fetchBots();
   };
 
   // Save Bot Config
